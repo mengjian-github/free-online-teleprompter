@@ -1,0 +1,79 @@
+{
+  "title": "Refund Policy — Free Online Teleprompter",
+  "description": "Refund, trial and cancellation terms for Free Online Teleprompter Pro plans, and how to request a review of a charge.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "The core reader is free, and paid plans are optional. This page explains how Pro billing, trial cancellation and refund requests work, and how to reach us through the contact form if a charge looks wrong.",
+  "ctas": [
+    {
+      "label": "Contact support about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "paid-plans-and-billing",
+      "title": "Plans and billing periods",
+      "body": "Paid tiers add saved cue sheets and presentation presets. Choose the billing period on the [pricing page](/pricing/) before checkout; each plan renews or ends according to its own period below.",
+      "items": [
+        {
+          "title": "Pro monthly",
+          "body": "$10 a month, with the offer: 7-day free trial, then $10/month. Cancel anytime. After the trial, billing repeats monthly until cancelled."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$59.99 a year. Billing repeats yearly on the same plan until cancelled, with no monthly charge in between."
+        },
+        {
+          "title": "Pro Lifetime",
+          "body": "$159.99 once. This is a one-time payment, not a renewing subscription, so there are no later membership charges to cancel."
+        }
+      ]
+    },
+    {
+      "id": "trials-and-cancellation",
+      "title": "Trials and cancellation",
+      "body": "If you start the Pro monthly free trial, cancelling before the seven-day trial ends prevents the scheduled $10 monthly charge from starting. Cancelling a renewing plan stops future renewals; it does not automatically refund a billing period that has already started.",
+      "items": [
+        {
+          "title": "Where to cancel",
+          "body": "Use the subscription management option available with your account, or contact us before the renewal date if you cannot reach it. Keep the confirmation message until you verify that no further charge appears."
+        },
+        {
+          "title": "After cancelling",
+          "body": "Cancelling does not remove scripts or video files already saved in your browser. Any remaining paid access during a billing period is governed by the subscription status shown with your account."
+        }
+      ]
+    },
+    {
+      "id": "refund-requests",
+      "title": "Requesting a refund review",
+      "body": "We review billing mistakes, duplicate charges and refund requests sent through the [contact page](/contact/). Submitting a request asks us to review the charge; approval depends on the circumstances and the terms of your plan, and no outcome is promised before we check the payment record.",
+      "steps": [
+        {
+          "title": "Send the charge details",
+          "body": "Include the plan name, billing date, amount, the email used at checkout and whether the payment was monthly, yearly or one-time. Never send a full card number, CVV or password."
+        },
+        {
+          "title": "Explain what went wrong",
+          "body": "Tell us if you believe a renewal followed a cancellation, a trial charged earlier than expected, or a payment repeated. Attach a screenshot of the receipt with card digits and unrelated personal details hidden."
+        },
+        {
+          "title": "How approved refunds are handled",
+          "body": "Approved refunds are issued back through the payment processor to the original payment method. Your bank or card issuer determines when the returned amount appears on your statement."
+        }
+      ]
+    },
+    {
+      "id": "free-reading-without-purchase",
+      "title": "What you never pay to read",
+      "body": "You never need a refund for the basic reader because it is free to use without signing in. Paste your text or use TXT import, rehearse a YouTube script at your chosen words per minute, and read in full screen with keyboard controls. None of those actions starts a subscription or trial."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund and Cancellation Policy",
+    "url": "https://freeonlineteleprompter.net/refund/"
+  }
+}

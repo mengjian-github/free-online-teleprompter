@@ -1,0 +1,77 @@
+{
+  "title": "Free Online Teleprompter Privacy Policy",
+  "description": "Privacy Policy for Free Online Teleprompter: scripts and recordings stay in your browser, analytics exclude script text, and card details stay with Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "Free Online Teleprompter processes your script and recording in your own browser. Your script words and video takes are not uploaded to our servers.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-we-process",
+      "title": "Data categories and purpose",
+      "body": "We handle different data depending on whether you simply read, buy Pro, or write to us. Reading the free stage does not require an account.",
+      "items": [
+        {
+          "title": "Scripts, settings and recordings",
+          "body": "Script text, imported TXT files, reading settings and camera video are processed locally by your browser to run the stage, position scroll and produce your download."
+        },
+        {
+          "title": "Account and payment records",
+          "body": "If you use Pro, our sign-in provider processes your account email for sign-in and purchases. Hosted checkout by Stripe collects payment details; this site never holds your full card number."
+        },
+        {
+          "title": "Support messages",
+          "body": "When you use the contact form, we keep your message and contact details so the owner can read and answer your request."
+        }
+      ]
+    },
+    {
+      "id": "processors-and-retention",
+      "title": "Processors and retention",
+      "body": "Scripts and recordings are kept only in your browser session or local storage until you clear or replace them, and this site never cloud-syncs them. Deleting browser data removes local drafts.",
+      "items": [
+        {
+          "title": "Service providers",
+          "body": "The site uses its hosting and sign-in providers, plus Stripe for hosted checkout and subscription records. Payment details are retained by the payment provider under its own terms."
+        },
+        {
+          "title": "Account data retention",
+          "body": "Account email and purchase entitlements are kept while your account is open and deleted on request, subject to records the payment provider must retain by law."
+        }
+      ]
+    },
+    {
+      "id": "cookies-analytics-rights",
+      "title": "Cookies, analytics and your rights",
+      "body": "We use only the cookies sign-in and checkout need, never advertising or tracking cookies, and consent is not requested for non-essential tracking because none is used. Clear this site's cookies in your browser to withdraw that storage.",
+      "items": [
+        {
+          "title": "Analytics without scripts",
+          "body": "Usage analytics are aggregate and never contain script text. Your teleprompter text is not sent as an analytics event or diagnostic label."
+        },
+        {
+          "title": "Your choices and rights",
+          "body": "Depending on where you live, you may request access, correction, export or deletion of personal account data. Send that request through our [contact form](/contact/); related terms appear in our [Terms of Use](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Free Online Teleprompter"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Free Online Teleprompter"
+    },
+    "mainEntityOfPage": "https://freeonlineteleprompter.net/privacy/"
+  }
+}
