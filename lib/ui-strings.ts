@@ -60,6 +60,7 @@ export type UiStrings = {
   planBadge: string;
   menuOpen: string;
   menuClose: string;
+  skipToContent: string;
   footerSmallprint: string;
 
   /* ── Contact ──────────────────────────────────────────────────────────── */
@@ -141,6 +142,7 @@ const en: UiStrings = {
   planBadge: "Free plan",
   menuOpen: "Open menu",
   menuClose: "Close menu",
+  skipToContent: "Skip to the teleprompter",
   footerSmallprint:
     "Runs in your browser on this device. No account, no watermark, no upload.",
 
@@ -221,6 +223,7 @@ const zh: UiStrings = {
   planBadge: "免费版",
   menuOpen: "打开菜单",
   menuClose: "关闭菜单",
+  skipToContent: "跳到提词器",
   footerSmallprint: "在你的浏览器里、在本设备上运行。无需账号、无水印、不上传。",
 
   contactFormTitle: "发送消息",

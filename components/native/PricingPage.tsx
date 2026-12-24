@@ -115,17 +115,9 @@ function PlanCard({
         ))}
       </ul>
       {tier.checkout ? (
-        <a
-          className="ss-btn ss-btn-primary pg-plan__cta"
-          href={tier.href}
-          data-shipsite-checkout=""
-          data-product={tier.id}
-          data-shipsite-cta="pricing"
-          data-shipsite-moment="page"
-          data-shipsite-offer={tier.id}
-        >
+        <span className="ss-btn ss-btn-primary pg-plan__cta" aria-disabled="true">
           {cta}
-        </a>
+        </span>
       ) : (
         <a className="ss-btn ss-btn-primary pg-plan__cta" href={tier.href}>
           {cta}

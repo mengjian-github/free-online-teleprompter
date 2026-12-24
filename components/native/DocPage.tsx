@@ -10,7 +10,7 @@ export type DocSection = {
   title: string;
   body?: string;
   items?: DocItem[];
-  steps?: string[];
+  steps?: DocItem[];
 };
 
 export type DocCopy = {
@@ -86,9 +86,16 @@ export default function DocPage({
               ) : null}
               {section.steps?.length ? (
                 <ol className="pg-doc__list">
-                  {section.steps.map((step, i) => (
-                    <li key={i}>{step}</li>
-                  ))}
+                  {section.steps.map((step, i) => {
+                    const { head, body } = itemText(step);
+                    return (
+                      <li key={i}>
+                        {head ? <strong className="pg-doc__sub">{head}</strong> : null}
+                        {head && body ? <br /> : null}
+                        {body}
+                      </li>
+                    );
+                  })}
                 </ol>
               ) : null}
             </section>

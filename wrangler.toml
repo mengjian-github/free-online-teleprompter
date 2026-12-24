@@ -1,16 +1,18 @@
-name = "freeonlineteleprompter-net"
+name = "freeonlineteleprompter-net-preview"
 main = "worker.mjs"
 compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
-[assets]
-directory = "dist"
-binding = "ASSETS"
-run_worker_first = true
-# An address the site does not have gets the built 404.html with status 404,
-# not an empty body (Mashup Maker's blank 404, 2026-11-24).
-not_found_handling = "404-page"
+# The site's own D1 database: contact messages and the first-party event
+# record. One database per site; preview and production share the schema but
+# keep their own rows (owner-accounts.md).
+# Apply with: npx wrangler d1 migrations apply DB --env preview --remote
+# and again with: npx wrangler d1 migrations apply DB --env production --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "free-online-teleprompter"
+database_id = "5c910e3a-b8b7-4efd-9185-b4eb157231b4"
 
 [observability]
 enabled = true
@@ -19,18 +21,14 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_2f71e3fb-3d0-free-online-tel"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_EVENT_VERSION = "ver_09d3bc00-56f"
 NEXT_PUBLIC_SITE_URL = "https://prj-2f71e3fb-3d0-free-online-tel.shipsite-preview.dev"
-SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
 name = "freeonlineteleprompter-net-preview"
 workers_dev = true
-
-[env.preview.assets]
-directory = "dist"
-binding = "ASSETS"
-run_worker_first = true
-not_found_handling = "404-page"
 
 [env.preview.observability]
 enabled = true
@@ -39,18 +37,19 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-2f71e3fb-3d0-free-online-tel.shipsite-preview.dev"
+SHIPSITE_PROJECT_ID = "prj_2f71e3fb-3d0-free-online-tel"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_EVENT_VERSION = "ver_09d3bc00-56f"
+NEXT_PUBLIC_SITE_URL = "https://prj-2f71e3fb-3d0-free-online-tel.shipsite-preview.dev"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "free-online-teleprompter"
+database_id = "5c910e3a-b8b7-4efd-9185-b4eb157231b4"
 
 [env.production]
 name = "freeonlineteleprompter-net"
 workers_dev = true
-
-[env.production.assets]
-directory = "dist"
-binding = "ASSETS"
-run_worker_first = true
-not_found_handling = "404-page"
 
 [env.production.observability]
 enabled = true
@@ -59,5 +58,12 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-2f71e3fb-3d0-free-online-tel.shipsite-preview.dev"
+SHIPSITE_PROJECT_ID = "prj_2f71e3fb-3d0-free-online-tel"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_EVENT_VERSION = "ver_09d3bc00-56f"
+NEXT_PUBLIC_SITE_URL = "https://freeonlineteleprompter.net"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "free-online-teleprompter"
+database_id = "5c910e3a-b8b7-4efd-9185-b4eb157231b4"

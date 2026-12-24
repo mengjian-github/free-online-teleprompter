@@ -1,69 +1,76 @@
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { UiStrings } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Cards, Closing, PrimaryAction } from "@/components/Layout";
-import { getRouteContent, getRouteContentOrNull } from "@/lib/content-loader";
+import { Section, Points, Faq, Closing } from "@/components/Layout";
 import TeleprompterStage from "./TeleprompterStage";
 
-export default function HomePage() {
-  const content = getRouteContent("/") as {
-    h1: string;
-    sections: { id: string; title: string; body: string; items?: string[] }[];
-    design: { accent: string };
-  };
+type HomeSection = {
+  id: string;
+  title: string;
+  body: string;
+  items?: (string | { title: string; body: string })[];
+};
+
+type HomeCopy = {
+  h1: string;
+  heroText?: string;
+  sections: HomeSection[];
+  faq?: { question: string; answer: string }[];
+};
+
+export default function HomePage({ content, config }: { content: unknown; config: unknown }) {
+  const copy = content as HomeCopy;
   const strings = uiStringsFor("en") as UiStrings;
-  const hero = (content.sections[0] ?? { id: "teleprompter-stage", title: content.h1, body: "" });
-  const rest = content.sections.slice(1);
+  const [first, ...rest] = copy.sections;
+  const closing = rest.find((section) => section.id === "next-take");
+  const body = rest.filter((section) => section !== closing);
+  const points = (items: HomeSection["items"]) =>
+    (items ?? [])
+      .map((item) =>
+        typeof item === "string"
+          ? { text: item }
+          : { title: item.title, text: item.body },
+      )
+      .filter((item) => item.title || item.text);
 
   return (
     <>
       <SiteHeader />
       <main id="main">
-        <section
-          className="ss-hero ss-plate"
-          data-capability="teleprompter-stage"
-          data-operation="read-script"
-          data-state="empty"
-          data-tool-input="script"
-          data-tool-output="readout"
-        >
-          <div className="ss-hero__head">
-            <h1 id="teleprompter-stage" className="ss-hero__title">
-              {content.h1}
-            </h1>
-            <p className="ss-hero__lead">{hero.body}</p>
-          </div>
-          <TeleprompterStage title={hero.title} uiStrings={strings} />
-        </section>
-
-        {rest.map((section) => {
-          const isPoints = Boolean(section.items?.length);
-          return (
-            <Section
-              key={section.id}
-              id={section.id}
-              title={section.title}
-              body={section.body}
-              points={isPoints ? (section.items as string[]) : undefined}
-              cards={
-                section.id === "next-take" ? (
-                  <Closing
-                    title=""
-                    points={[
-                      "Paste your script, set the pace, press Start reading — the cue line and your script are ready in the first screen.",
-                    ]}
-                    action={
-                      <PrimaryAction
-                        label={strings.toolStart}
-                        href="#teleprompter-stage"
-                      />
-                    }
-                  />
-                ) : undefined
-              }
-            />
-          );
-        })}
+        <TeleprompterStage t={strings} language="en" title={copy.h1} intro={copy.heroText} />
+        {first ? (
+          <Section id={first.id} title={first.title}>
+            {first.body}
+            {points(first.items).length ? (
+              <Points items={points(first.items)} />
+            ) : null}
+          </Section>
+        ) : null}
+        {body.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title} band={body.indexOf(section) % 2 === 1}>
+            {section.body}
+            {points(section.items).length ? (
+              <Points items={points(section.items)} />
+            ) : null}
+          </Section>
+        ))}
+        {copy.faq?.length ? (
+          <Section id="faq" title="Questions about the teleprompter">
+            <Faq items={copy.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+          </Section>
+        ) : null}
+        {closing ? (
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={closing.body}
+            action={
+              <a className="ss-primary" href="#teleprompter-stage">
+                {strings.toolStart ?? "Start reading"}
+              </a>
+            }
+          />
+        ) : null}
       </main>
       <SiteFooter />
     </>

@@ -4,10 +4,12 @@
 // and the script, the settings and the position survive a reload in localStorage.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useTrack } from "@/components/SiteEvents";
-import { OfferCard } from "@/components/Paywall";
 import { Section, ToolFrame, Fields, Field, PrimaryAction } from "@/components/Layout";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
+import { OfferCard } from "@/components/Paywall";
+
+const OFFER_ID = "prompter-result-upgrade";
 
 export type PrompterState = "empty" | "reading" | "paused";
 
@@ -16,7 +18,6 @@ const WPM_MIN = 60;
 const WPM_MAX = 300;
 const WPM_DEFAULT = 150;
 const MIRROR_ID = "mirror-prompter";
-const OFFER_ID = "prompter-result-upgrade";
 
 /** Words a script holds: whitespace splits, an empty script has none. */
 export function countWords(script: string): number {
@@ -49,6 +50,10 @@ export type TeleprompterStageProps = {
   t: UiStrings;
   /** The language code the page was served in (used for nothing but the copy). */
   language: string;
+  /** The one headline line above the tool. */
+  title?: string;
+  /** One short sentence under the headline, before the tool. */
+  intro?: string;
 };
 
 /**
@@ -56,9 +61,7 @@ export type TeleprompterStageProps = {
  * below the controls is where the words scroll, with a focus band at the line
  * being read.
  */
-export default function TeleprompterStage({ t, language }: TeleprompterStageProps) {
-  const track = useTrack();
-
+export default function TeleprompterStage({ t, language, title, intro }: TeleprompterStageProps) {
   const [script, setScript] = useState("");
   const [wpm, setWpm] = useState<number>(WPM_DEFAULT);
   const [mirror, setMirror] = useState(false);
@@ -291,22 +294,23 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
       id="tool"
       aria-labelledby="tool-title"
     >
+      {title ? <h1 id="tool-title">{title}</h1> : null}
+      {intro ? <p className="ss-lede">{intro}</p> : null}
       <ToolFrame
-        tool="teleprompter-stage"
-        operation="read"
-        state={counting !== null ? "countdown" : status}
+        state={
+          counting !== null || status === "reading"
+            ? "working"
+            : status === "paused"
+              ? "result"
+              : "idle"
+        }
         data-countdown={counting !== null ? "on" : undefined}
         data-read-state={status}
         label={t.toolFrameLabel}
       >
         <div onKeyDown={handleKeyDown}>
           <div className="ss-tool-part">
-            <Field
-              id="prompter-script"
-              label={t.toolScriptLabel}
-              hint={t.toolScriptHint}
-              error={stageError}
-            >
+            <Field label={t.toolScriptLabel} htmlFor="prompter-script">
               <textarea
                 id="prompter-script"
                 name="script"
@@ -318,11 +322,15 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
                 placeholder={t.toolScriptPlaceholder}
                 rows={7}
                 spellCheck={false}
+                aria-invalid={stageError ? true : undefined}
               />
             </Field>
+            {stageError ? (
+              <p className="ss-error" role="alert">{stageError}</p>
+            ) : null}
 
             <Fields data-columns="2">
-              <Field id="prompter-wpm" label={t.toolWpmLabel} value={`${wpm} ${t.toolWpmUnit}`}>
+              <Field label={t.toolWpmLabel} htmlFor="prompter-wpm" value={`${wpm} ${t.toolWpmUnit}`}>
                 <input
                   id="prompter-wpm"
                   name="wordsperminute"
@@ -338,7 +346,7 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
                   }}
                 />
               </Field>
-              <Field id="prompter-mirror" label={t.toolMirrorLabel} value={mirror ? t.toolMirrorOn : t.toolMirrorOff}>
+              <Field label={t.toolMirrorLabel} htmlFor="prompter-mirror" value={mirror ? t.toolMirrorOn : t.toolMirrorOff}>
                 <select
                   id="prompter-mirror"
                   name="mirror"
@@ -355,8 +363,8 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
               <summary>{t.toolMoreLabel}</summary>
               <Fields data-columns="2">
                 <Field
-                  id="prompter-countdown"
                   label={t.toolCountdownLabel}
+                  htmlFor="prompter-countdown"
                   value={`${countdown} ${t.toolSecondsUnit}`}
                 >
                   <input
@@ -374,7 +382,7 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
                     }}
                   />
                 </Field>
-                <Field id="prompter-camera" label={t.toolCameraLabel} hint={t.toolCameraHint}>
+                <Field label={t.toolCameraLabel} htmlFor="prompter-camera">
                   <label className="ss-check">
                     <input
                       id="prompter-camera"
@@ -390,6 +398,7 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
                     />
                     <span>{t.toolCameraOn}</span>
                   </label>
+                  <p className="ss-hint">{t.toolCameraHint}</p>
                 </Field>
               </Fields>
             </details>
@@ -403,9 +412,9 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
               {primaryLabel}
             </PrimaryAction>
             {(counting !== null || status === "reading") && (
-              <PrimaryAction variant="secondary" onClick={handleStop}>
+              <button type="button" className="ss-secondary" onClick={handleStop}>
                 {t.toolStop}
-              </PrimaryAction>
+              </button>
             )}
             <p className="ss-hint" role="status" aria-live="polite">
               {statusLine}
@@ -468,7 +477,6 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
 
       {/* The result: the reading just finished, with what the entry plan adds. */}
       <OfferCard
-        id={OFFER_ID}
         moment="result"
         variant="strong"
         title={t.toolOfferTitle}
@@ -478,9 +486,8 @@ export default function TeleprompterStage({ t, language }: TeleprompterStageProp
           tierId: "prompter-pro",
           button: t.toolOfferButton,
           terms: t.toolOfferTerms,
-          href: "/pricing/",
+          href: "/api/pay/checkout?plan=prompter-pro",
         }}
-        language={language}
         experiment={{ id: "prompter-result-offer", variant: "A" }}
       />
     </Section>

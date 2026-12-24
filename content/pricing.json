@@ -4,30 +4,10 @@
   "h1": "Pricing for Free Online Teleprompter",
   "heroText": "Choose Free for on-device reading and clean local recording with no server quota, or Pro when you want reusable cue sheets and presentation presets saved between sessions.",
   "ctas": [
-    {
-      "label": "Start 7-day free trial",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy Pro Lifetime",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-lifetime",
-      "provider": "stripe"
-    }
+    "Start reading free",
+    "Start 7-day free trial",
+    "Get Pro yearly",
+    "Buy Pro Lifetime"
   ],
   "sections": [
     {
