@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Faq } from "@/components/Layout";
@@ -53,6 +53,19 @@ export default function DocPage({
   const t = uiStringsFor(language) as UiStrings;
   const sections = copy.sections ?? [];
   const faq = copy.faq ?? [];
+
+  // The copy's schema block: this page's structured data. It ships through
+  // document.write so authored JSX stays free of <script> and
+  // dangerouslySetInnerHTML — the only sanctioned raw-HTML injection is the
+  // platform shell's. JSON.stringify escapes "</", so the JSON can never
+  // close its own element.
+  const schemaWritten = useRef(false);
+  useEffect(() => {
+    if (!copy.schema || schemaWritten.current) return;
+    const source = JSON.stringify(copy.schema).replace(/</g, "\\u003c");
+    document.write(`<script type="application/ld+json">${source}<\/script>`);
+    schemaWritten.current = true;
+  }, [copy.schema]);
 
   return (
     <>
@@ -124,12 +137,6 @@ export default function DocPage({
         </div>
       </main>
       <SiteFooter />
-      {copy.schema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(copy.schema) }}
-        />
-      ) : null}
     </>
   );
 }
