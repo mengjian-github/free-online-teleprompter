@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Faq } from "@/components/Layout";
@@ -21,7 +21,6 @@ export type DocCopy = {
   sections: DocSection[];
   faq?: { question: string; answer: string }[];
   ctas?: { label: string; href: string; primary?: boolean }[];
-
 };
 
 function paragraphs(body: string | undefined): ReactNode[] {
