@@ -5,7 +5,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Section, ToolFrame, Fields, Field, PrimaryAction } from "@/components/Layout";
-import { teleprompterStage } from "@/lib/capabilities";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 import { OfferCard } from "@/components/Paywall";
@@ -290,13 +289,11 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
             : t.toolStatusEmpty;
 
   return (
-    <Section className="ss-hero-tool" id="tool" aria-labelledby="tool-title">
-      {/* The one root element QA addresses: plain section, exported statically,
-          so the released HTML carries both capability attributes. */}
-      <section
-        data-capability={teleprompterStage.id}
-        data-operation={teleprompterStage.operation}
-      >
+    <Section
+      className="ss-hero-tool"
+      id="tool"
+      aria-labelledby="tool-title"
+    >
       {title ? <h1 id="tool-title">{title}</h1> : null}
       {intro ? <p className="ss-lede">{intro}</p> : null}
       <ToolFrame
@@ -493,7 +490,6 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
         }}
         experiment={{ id: "prompter-result-offer", variant: "A" }}
       />
-      </section>
     </Section>
   );
 }
