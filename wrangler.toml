@@ -1,0 +1,69 @@
+name = "freeonlineteleprompter-net-preview"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# The site's own D1 database: contact messages and the first-party event
+# record. One database per site; preview and production share the schema but
+# keep their own rows (owner-accounts.md).
+# Apply with: npx wrangler d1 migrations apply DB --env preview --remote
+# and again with: npx wrangler d1 migrations apply DB --env production --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "free-online-teleprompter"
+database_id = "5c910e3a-b8b7-4efd-9185-b4eb157231b4"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+SHIPSITE_PROJECT_ID = "prj_2f71e3fb-3d0-free-online-tel"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_EVENT_VERSION = "ver_09d3bc00-56f"
+NEXT_PUBLIC_SITE_URL = "https://prj-2f71e3fb-3d0-free-online-tel.shipsite-preview.dev"
+
+[env.preview]
+name = "freeonlineteleprompter-net-preview"
+workers_dev = true
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_2f71e3fb-3d0-free-online-tel"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_EVENT_VERSION = "ver_09d3bc00-56f"
+NEXT_PUBLIC_SITE_URL = "https://prj-2f71e3fb-3d0-free-online-tel.shipsite-preview.dev"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "free-online-teleprompter"
+database_id = "5c910e3a-b8b7-4efd-9185-b4eb157231b4"
+
+[env.production]
+name = "freeonlineteleprompter-net"
+workers_dev = true
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_2f71e3fb-3d0-free-online-tel"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_EVENT_VERSION = "ver_09d3bc00-56f"
+NEXT_PUBLIC_SITE_URL = "https://freeonlineteleprompter.net"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "free-online-teleprompter"
+database_id = "5c910e3a-b8b7-4efd-9185-b4eb157231b4"

@@ -1,0 +1,936 @@
+{
+  "title": "Free Online Teleprompter – Read Scripts in Your Browser",
+  "description": "Free online teleprompter: paste your script, read it with smooth auto-scroll and mirror mode, and optionally record your webcam locally. No sign-up, no watermark.",
+  "brandName": "Free Online Teleprompter",
+  "domain": "freeonlineteleprompter.net",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Online Teleprompter – No Sign-Up, No Watermark",
+      "description": "Free online teleprompter in your browser: paste a script, read with smooth auto-scroll and mirror mode, and record clean webcam video locally. No sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Teleprompter",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ffea99259bb08bd0236f524095e646926704fe5c7183bc4ee570908b008327bb",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:b5173a62608bfac14e368b6a2f64557819b503e30eac9f9cd5ed84e4167e8aba",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Free Online Teleprompter Contact & Support",
+      "description": "Contact Free Online Teleprompter through our message form for playback bugs, camera recording issues, Pro billing questions, or privacy and deletion requests.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "53cf79ad39106e57c237758d935d3d11c0cfc492f7ff7275ad44b1255adcadc8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:12edf441c46b33673fb4efcbc9d99e21a2148d622a52fcaaef97e4e95a1e2407",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Free Online Teleprompter Privacy Policy",
+      "description": "Privacy Policy for Free Online Teleprompter: scripts and recordings stay in your browser, analytics exclude script text, and card details stay with Stripe.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "abe2383619ce6d01ea278a37e499828ec0e6c4be9d75415f371b01fa83fd861c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:90f045b462d96f5e2593481a2455067e5147695115a96049a23a914c32fdf890",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Free Online Teleprompter Terms of Use",
+      "description": "Terms of Use for Free Online Teleprompter: acceptable use, content ownership, paid plans and cancellation, warranty limits, liability and non-affiliation.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "817ab7e9074e0df29c8502fa72a3b455f1a59aa13cf7895f697463a9c036c64c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9cad970ea1a3a3ea27c1c006ff30c0d923f42cca3582fb98c2db0d714728fa0c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Free Online Teleprompter Pricing: Free and Pro Plans",
+      "description": "Free Online Teleprompter plans: free local reading and clean recording, or Pro for reusable cue sheets and presentation presets at monthly, yearly or lifetime rates.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Free Online Teleprompter Pricing: Free and Pro Plans",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8d2649d251d8413f1bfe3b751d3df006a143b08da8cd5f97649d78e7bdaae548",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:a0ec1680de74e8a5acb2d7099d53d0ccf7a5248cb778300bd57cbd12c5de8f06",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Free Online Teleprompter",
+      "description": "How Free Online Teleprompter uses cookies, browser storage and local device data, plus how to control or delete them.",
+      "index": false,
+      "canonical": "/https://freeonlineteleprompter.net/cookies/",
+      "navLabel": "Cookie Policy — Free Online Teleprompter",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cc7817cb64a09e17b8180de03b41601ce1563315dd7b872ab980f4d9e609e4c6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:270115be14ac67a3ce288d8e9b098511d23333311ab7d60d9ed597d8371ab6ab",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — Free Online Teleprompter",
+      "description": "Refund, trial and cancellation terms for Free Online Teleprompter Pro plans, and how to request a review of a charge.",
+      "index": false,
+      "canonical": "/https://freeonlineteleprompter.net/refund/",
+      "navLabel": "Refund Policy — Free Online Teleprompter",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c264830ba446fa923d86f1737413455ef33f1faae07563b5e24039c745847485",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:044fbea24f4f0dc36e214a4fa03202014ba3e4a4c307c7723b007080f2bebb18",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Teleprompter",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f7f4ee",
+    "surface": "#ffffff",
+    "text": "#17130e",
+    "accent": "#e8890c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "short-answer",
+      "speed-and-timing",
+      "clean-local-recording",
+      "built-for-the-lens",
+      "next-take"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#f7f4ee",
+      "surface": "#ffffff",
+      "text": "#17130e",
+      "accent": "#e8890c",
+      "secondary": "#12100e",
+      "gradient": {
+        "angle": 150,
+        "from": "#f5e7d3",
+        "to": "#f3d4aa"
+      },
+      "font": "'Source Sans 3', ui-sans-serif, system-ui, sans-serif",
+      "headingFont": "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "status": "",
+      "primary": "",
+      "secondary": "",
+      "cards": "",
+      "table": "",
+      "faq": "",
+      "actions": "",
+      "form": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.95,
+        "group": 1,
+        "section": 1.15
+      },
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your line, lit on cue.",
+      "lede": "Paste a script, pick a pace, and read aloud on a black stage that keeps your place — no sign-up, no watermark."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact single-line tool title at the left content edge",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "one bounded workbench across the content width: left paste w",
+          "capability": "teleprompter-stage",
+          "motion": "stage text scrolls at the set WPM; focus band follows the ac"
+        },
+        {
+          "type": "statusStrip",
+          "label": "live role=status line on the workbench's bottom edge naming reading, recording a"
+        },
+        {
+          "type": "prose",
+          "variant": "the page's short answer, one paragraph directly under the to",
+          "source": "opening"
+        },
+        {
+          "type": "steps",
+          "variant": "plain numbered beats, numbers at text size",
+          "source": "speed-and-delivery"
+        },
+        {
+          "type": "cards",
+          "variant": "unframed definition rows: heading above one sentence",
+          "source": "local-camera-recording"
+        },
+        {
+          "type": "cards",
+          "variant": "unframed definition rows: heading above one sentence",
+          "source": "about"
+        },
+        {
+          "type": "cards",
+          "variant": "single closing row naming the tool's verb",
+          "source": "keep-going"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing band carrying a single underlined tool verb link"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact single-line tool title at the left content edge"
+          },
+          {
+            "type": "tool",
+            "variant": "one bounded workbench spanning the content width: left paste",
+            "capability": "teleprompter-stage"
+          },
+          {
+            "type": "statusStrip",
+            "label": "live role=status line on the workbench bottom edge"
+          },
+          {
+            "type": "prose",
+            "source": "opening"
+          },
+          {
+            "type": "steps",
+            "source": "speed-and-delivery"
+          },
+          {
+            "type": "cards",
+            "source": "local-camera-recording"
+          },
+          {
+            "type": "cards",
+            "source": "about"
+          },
+          {
+            "type": "cards",
+            "source": "keep-going"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing band, single underlined tool verb to #tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line page title at the left content edge, no eyebrow"
+          },
+          {
+            "type": "statusStrip",
+            "label": "live role=status line reporting whether the message was sent"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write"
+          },
+          {
+            "type": "cards",
+            "variant": "unframed topic rows: heading above one sentence, each naming",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "limits-of-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line legal page title"
+          },
+          {
+            "type": "prose",
+            "source": "data-we-process"
+          },
+          {
+            "type": "prose",
+            "source": "processors-and-retention"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-analytics-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line legal page title"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "paid-terms"
+          },
+          {
+            "type": "prose",
+            "source": "warranty-liability-independence"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line pricing title plus one lede line"
+          },
+          {
+            "type": "actions",
+            "variant": "billing toggle beside the plan cards; four plan cards side b",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "one 2px rule under the header, even rows tinted, phones refl",
+            "source": "compare-plans",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "single column, question above answer, no boxes, no rules",
+            "source": "plans"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line legal page title"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-and-local-storage"
+          },
+          {
+            "type": "prose",
+            "source": "local-script-data"
+          },
+          {
+            "type": "prose",
+            "source": "managing-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "questions-about-privacy"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line legal page title"
+          },
+          {
+            "type": "prose",
+            "source": "paid-plans-and-billing"
+          },
+          {
+            "type": "prose",
+            "source": "trials-and-cancellation"
+          },
+          {
+            "type": "prose",
+            "source": "refund-requests"
+          },
+          {
+            "type": "prose",
+            "source": "free-reading-without-purchase"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "teleprompter-stage",
+      "title": "Free Online Teleprompter reading stage",
+      "jtbd": "Scrolls a pasted or imported script at a set words-per-minute in a full-screen mirrorable stage with pause, resume, seek and keyboard control, and records the webcam locally to a downloadable video that never shows the script text.",
+      "inputs": [
+        {
+          "id": "script",
+          "kind": "text",
+          "label": "Script",
+          "placeholder": "Paste your script here",
+          "required": true,
+          "multiline": true
+        },
+        {
+          "id": "wordsperminute",
+          "kind": "number",
+          "label": "Speed (WPM)"
+        },
+        {
+          "id": "mirror",
+          "kind": "select",
+          "label": "Mirror",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off"
+            },
+            {
+              "value": "horizontal",
+              "label": "Horizontal"
+            }
+          ]
+        },
+        {
+          "id": "countdown",
+          "kind": "number",
+          "label": "Countdown (seconds)"
+        },
+        {
+          "id": "cameraoperation",
+          "kind": "select",
+          "label": "Camera",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off — read only"
+            },
+            {
+              "value": "on",
+              "label": "Record local video"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Scrolling reading stage with a live time estimate, and an optional local video f",
+        "description": "The stage shows the script lines scrolling at the chosen WPM with the active line held in the warm focus band, a countdown before the run, pause/resume/seek via buttons and keyboard, a mirror toggle,"
+      },
+      "acceptance": [
+        {
+          "id": "read-sample-at-130-wpm",
+          "given": {
+            "script": "Read the room before you speak. A short line lands better than a long one.",
+            "wordsperminute": "130",
+            "mirror": "off",
+            "countdown": "0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:08"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Error"
+            }
+          ]
+        },
+        {
+          "id": "mirror-flips-stage",
+          "given": {
+            "script": "Mirror me for the glass.",
+            "wordsperminute": "130",
+            "mirror": "horizontal",
+            "countdown": "0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Mirrored"
+            },
+            {
+              "kind": "contains",
+              "value": "0:03"
+            }
+          ]
+        },
+        {
+          "id": "long-script-estimates-time",
+          "given": {
+            "script": "Line one of the take. Line two of the take. Line three of the take. Line four of the take. Line five of the take.",
+            "wordsperminute": "150",
+            "mirror": "off",
+            "countdown": "0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:08"
+            },
+            {
+              "kind": "not-contains",
+              "value": "NaN"
+            }
+          ]
+        },
+        {
+          "id": "camera-off-still-reads",
+          "given": {
+            "script": "The camera is off and I still read.",
+            "wordsperminute": "130",
+            "mirror": "off",
+            "countdown": "0",
+            "cameraoperation": "off"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Reading"
+            },
+            {
+              "kind": "not-contains",
+              "value": "camera error"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Script text, settings and the recorded video never leave the visitor's browser; the camera stream is captured only after an explicit click and released on stop. Analytics events never carry script tex"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Scrolls a pasted or imported script at a set words-per-minute in a full-screen mirrorable stage with pause, resume, seek and keyboard control, and records the webcam locally to a downloadable video that never shows the script text."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "b0bb016ab0cff1b9c7103bf9e336914617febee9e64b0d4273733ef779f09744",
+  "assetPlan": [
+    {
+      "path": "/images/entities/saved-cue-sheets.svg",
+      "subject": "Saved cue sheets",
+      "purpose": "",
+      "alt": "Saved cue sheets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved cue sheets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/presentation-presets.svg",
+      "subject": "Presentation presets",
+      "purpose": "",
+      "alt": "Presentation presets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Presentation presets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/reusable-library-for-repeat-scripts.svg",
+      "subject": "Reusable library for repeat scripts",
+      "purpose": "",
+      "alt": "Reusable library for repeat scripts",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Reusable library for repeat scripts",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/renewal-commitment.svg",
+      "subject": "Renewal commitment",
+      "purpose": "",
+      "alt": "Renewal commitment",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Renewal commitment",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-scripts-and-presets-live.svg",
+      "subject": "Where scripts and presets live",
+      "purpose": "",
+      "alt": "Where scripts and presets live",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where scripts and presets live",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--stage:#12100E;--stage-deep:#0A0908;--background:#F7F4EE;--surface:#FFFFFF;--text:#17130E;--accent:#E8890C;--on-accent:#17130E;--line:#D9D2C6;--ink-muted:#5C544A;--danger:#8C1D18;--radius-panel:14px;--radius-control:9px;--focus-ring:3px solid #E8890C}html{background:var(--background);color:var(--text);font-family:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.65}body{margin:0}h1,h2,h3{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;font-weight:600;letter-spacing:0;text-wrap:balance}a{color:inherit}::selection{background:#E8890C;color:#17130E}.ss-header{background:var(--stage);color:#F2EFE9}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);height:52px;padding:0 22px;font-weight:600;font-size:16px;cursor:pointer}.ss-primary:hover{background:#D37C07}.ss-primary:active{background:#B86C05}.ss-primary:focus-visible{outline:var(--focus-ring);outline-offset:2px}.ss-primary[aria-disabled=true]{background:#E8C88C;color:#4A423A;cursor:not-allowed}.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:var(--radius-control);height:44px;padding:0 16px;cursor:pointer}.ss-secondary:hover{background:#EFEBE3}.ss-secondary:focus-visible{outline:var(--focus-ring);outline-offset:2px}.ss-tool{background:var(--surface);border:2px solid var(--text);border-radius:var(--radius-panel)}.ss-drop{background:#FBF9F5;border:2px dashed var(--text);border-radius:10px;padding:18px}.ss-drop:focus-visible{outline:var(--focus-ring)}.ss-stage{background:var(--stage-deep);color:#F2EFE9;border-radius:10px;position:relative;overflow:hidden}.cue-band{position:absolute;left:0;right:0;top:42%;height:64px;background:rgba(232,137,12,0.16);border-top:2px solid #E8890C;border-bottom:2px solid #E8890C;pointer-events:none}.cue-band::before,.cue-band::after{content:\"\";position:absolute;top:-6px;width:4px;height:calc(100% + 12px);background:#E8890C}.cue-band::before{left:0}.cue-band::after{right:0}.ss-status{border-top:2px solid var(--text);padding:10px 16px;font-size:14px;color:var(--ink-muted)}.ss-status[data-tone=error]{color:var(--danger)}.ss-section{padding-block:clamp(48px,7vh,88px)}.ss-table{width:100%;border-collapse:collapse}.ss-table th{border-bottom:2px solid var(--text);text-align:left;padding:10px 12px}.ss-table td{padding:10px 12px;border-bottom:1px solid var(--line)}.ss-table tbody tr:nth-child(even){background:#F1ECE3}@media (prefers-reduced-motion:reduce){.cue-band,.ss-stage *{transition:none!important;animation:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "teleprompter-stage"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Teleprompter",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Free Online Teleprompter is an independent site and is not affiliated with Zoom, YouTube, Teleprompter.com, EasyPrompter or Speakflow. Scripts and recordings stay in your browser. Reading estimates are estimates, not a promise of your delivery time.",
+  "analyticsTags": {
+    "ga4": "G-80PNHPB0DT",
+    "clarity": "zxkjuj4nyi",
+    "gtm": "GTM-KNQTF7MK",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "freeonlineteleprompter.net"
+    }
+  }
+}

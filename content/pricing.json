@@ -1,0 +1,190 @@
+{
+  "title": "Free Online Teleprompter Pricing: Free and Pro Plans",
+  "description": "Free Online Teleprompter plans: free local reading and clean recording, or Pro for reusable cue sheets and presentation presets at monthly, yearly or lifetime rates.",
+  "h1": "Pricing for Free Online Teleprompter",
+  "heroText": "Choose Free for on-device reading and clean local recording with no server quota, or Pro when you want reusable cue sheets and presentation presets saved between sessions.",
+  "ctas": [
+    "Start reading free",
+    "Start 7-day free trial",
+    "Get Pro yearly",
+    "Buy Pro Lifetime"
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans and billing options",
+      "body": "Monthly and Yearly views cover the recurring plans, with Yearly selected first. One-time Pro Lifetime is shown on its own.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Full reading stage, mirror mode and clean local webcam recording, with no watermark or sign-in. Keeps 1 local working draft and 0 saved presets. Usage is on-device, with no server quota."
+        },
+        {
+          "title": "Pro (monthly)",
+          "body": "$10/month. 7-day free trial, then $10/month. Cancel anytime. Recommended: keeps reusable cue sheets and presentation presets ready on this device, with up to 100 cue sheets, 30 presets and on-device use with no server quota."
+        },
+        {
+          "title": "Pro (annual)",
+          "body": "$59.99/year, shown as $5.00/month. Save 50%, billed $59.99 yearly. Same local cue-sheet and preset library as Pro monthly, stored on this device with no server quota."
+        },
+        {
+          "title": "Pro Lifetime",
+          "body": "$159.99 once, with no renewal. Keeps local cue sheets and presentation presets on this device with no recurring charge."
+        }
+      ]
+    },
+    {
+      "id": "compare-plans",
+      "title": "Compare the differences",
+      "body": "Only the differences that affect your choice are listed here; every plan runs the same reading and recording stage on your device.",
+      "table": {
+        "caption": "Free and Pro plan comparison",
+        "columns": [
+          "Feature or limit",
+          "Free",
+          "Pro (monthly or yearly)",
+          "Pro Lifetime"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Saved cue sheets",
+              "1 local working draft",
+              "Up to 100 saved locally",
+              "Up to 100 saved locally"
+            ]
+          },
+          {
+            "cells": [
+              "Presentation presets",
+              "Not included",
+              "Up to 30 saved locally",
+              "Up to 30 saved locally"
+            ]
+          },
+          {
+            "cells": [
+              "Reusable library for repeat scripts",
+              "One working draft only",
+              "Full local cue-sheet library",
+              "Full local cue-sheet library"
+            ]
+          },
+          {
+            "cells": [
+              "Renewal commitment",
+              "No payment or renewal",
+              "Renews unless cancelled",
+              "Paid once; never renews"
+            ]
+          },
+          {
+            "cells": [
+              "Where scripts and presets live",
+              "This browser on this device",
+              "This browser on this device; never cloud-synced",
+              "This browser on this device; never cloud-synced"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the 7-day free trial work?",
+      "answer": "It is available to first-time Pro customers on the monthly plan. The checkout page shows the trial end date and renewal amount before you confirm. Unless you cancel before the trial ends, the subscription begins its regular monthly billing cycle."
+    },
+    {
+      "question": "How do I cancel, and what happens to my saved scripts?",
+      "answer": "Cancel from your account to stop future renewals. Your entitlement returns to the Free limits, and your Pro cue sheets can be exported as TXT files on your device so you keep a local copy of your work."
+    },
+    {
+      "question": "What is the refund and tax policy?",
+      "answer": "Refund eligibility, process and timing are stated in the [refund policy](/refund/). For any purchase, the hosted checkout states the applicable tax and the total due before payment is taken."
+    },
+    {
+      "question": "Does Pro Lifetime renew or sync between computers?",
+      "answer": "No. Pro Lifetime is paid once with no recurring charge. Like every Pro plan, its cue sheets and presets stay in that browser on that device and never sync to another computer."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Free Online Teleprompter",
+        "url": "https://freeonlineteleprompter.net/pricing/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any with a modern web browser",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Free Online Teleprompter"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "10",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro annual",
+            "price": "59.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Lifetime",
+            "price": "159.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the 7-day free trial work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is available to first-time Pro customers on the monthly plan. The checkout page shows the trial end date and renewal amount before you confirm. Unless you cancel before the trial ends, the subscription begins its regular monthly billing cycle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel, and what happens to my saved scripts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account to stop future renewals. Your entitlement returns to the Free limits, and your Pro cue sheets can be exported as TXT files on your device so you keep a local copy of your work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the refund and tax policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refund eligibility, process and timing are stated in the refund policy. For any purchase, the hosted checkout states the applicable tax and the total due before payment is taken."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Pro Lifetime renew or sync between computers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pro Lifetime is paid once with no recurring charge. Like every Pro plan, its cue sheets and presets stay in that browser on that device and never sync to another computer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
