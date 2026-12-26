@@ -460,11 +460,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
 
   const mirrorStyle = mirror ? { transform: "scaleX(-1)" } : undefined;
   const toolState: "idle" | "working" | "result" =
-    counting !== null || status === "reading"
-      ? "working"
-      : status === "paused" || hasScript
-        ? "result"
-        : "idle";
+    hasScript || status === "paused" ? "result" : "idle";
 
   const statusLine =
     counting !== null
@@ -500,7 +496,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
         data-read-state={status}
         label={t.toolFrameLabel}
       >
-        <div onKeyDown={handleKeyDown}>
+        <div onKeyDown={handleKeyDown} data-tool-output="teleprompter-stage">
           <div className="ss-tool-part">
             <Field label={t.toolScriptLabel} htmlFor="prompter-script">
               <textarea
@@ -644,7 +640,6 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
             data-mirrored={mirror ? "on" : undefined}
             ref={stageRef}
             tabIndex={-1}
-            data-tool-output="teleprompter-stage"
           >
             {cameraOn ? <video ref={camVideoRef} className="tp-cam" muted playsInline autoPlay aria-label={t.toolCameraLabel} /> : null}
             <div className="tp-scroll" ref={scrollRef}>
