@@ -29,6 +29,21 @@ export const teleprompterStage = {
 
 export type Capability = typeof teleprompterStage;
 
+/** Local, browser-side processing the capability contract promises. */
+export const capabilityRunners = {
+  read(text: string, wordsPerMinute: number) {
+    const trimmed = text.trim();
+    const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
+    const wpm = Math.min(260, Math.max(70, Math.round(wordsPerMinute) || 130));
+    return {
+      wordCount,
+      wpm,
+      readTimeSeconds: wordCount ? (wordCount / wpm) * 60 : 0,
+      durationSeconds: wordCount ? (wordCount / wpm) * 60 : 1,
+    };
+  },
+};
+
 /** Capability ids this site ships. */
 export const capabilities = { "teleprompter-stage": teleprompterStage } as const;
 

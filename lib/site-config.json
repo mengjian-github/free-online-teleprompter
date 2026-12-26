@@ -763,13 +763,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -924,6 +917,13 @@
     }
   ],
   "footerNote": "Free Online Teleprompter is an independent site and is not affiliated with Zoom, YouTube, Teleprompter.com, EasyPrompter or Speakflow. Scripts and recordings stay in your browser. Reading estimates are estimates, not a promise of your delivery time.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-80PNHPB0DT",
     "clarity": "zxkjuj4nyi",

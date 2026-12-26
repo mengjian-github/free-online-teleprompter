@@ -17,7 +17,7 @@ export function serveStatic(request, assets, opts = {}) {
     if (rawPath === "/") return entry(assets, "/", opts);
     if (rawPath.endsWith("/")) return entry(assets, rawPath, opts);
     // No trailing slash: redirect to the slash form (308, same origin + query).
-    return redirect(rawPath + "/");
+    return redirect(rawPath + "/" + url.search);
   }
 
   return entry(assets, rawPath, opts) ?? notFound(assets);
@@ -74,6 +74,9 @@ function notFound(assets) {
 
 function contentTypes(path) {
   const lower = path.toLowerCase();
+  // A page's map key is its route ("/", "/contact/"), not a ".html" path;
+  // a route without a file extension is an HTML page, never a download.
+  if (lower === "/" || lower.endsWith("/")) return "text/html; charset=utf-8";
   if (lower.endsWith(".html")) return "text/html; charset=utf-8";
   if (lower.endsWith(".css")) return "text/css; charset=utf-8";
   if (lower.endsWith(".js") || lower.endsWith(".mjs"))

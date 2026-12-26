@@ -6,10 +6,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Section, ToolFrame, Fields, Field, PrimaryAction } from "@/components/Layout";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { capabilityRunners, teleprompterStage } from "@/lib/capabilities";
 import { track } from "@/lib/shipsite-events";
-import { OfferCard } from "@/components/Paywall";
-
-const OFFER_ID = "prompter-result-upgrade";
 
 export type PrompterState = "empty" | "reading" | "paused";
 
@@ -68,6 +66,12 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
   const [countdown, setCountdown] = useState<number>(0);
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [micOn, setMicOn] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [recordSeconds, setRecordSeconds] = useState(0);
+  const [recordUrl, setRecordUrl] = useState<string | null>(null);
+  const [recordFileName, setRecordFileName] = useState("teleprompter-recording.webm");
+  const [recordError, setRecordError] = useState<string | null>(null);
   const [status, setStatus] = useState<PrompterState>("empty");
   const [counting, setCounting] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
@@ -75,12 +79,25 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
   const [stageError, setStageError] = useState<string | null>(null);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const camVideoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const micStreamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number>(0);
+  const countdownTimerRef = useRef<number | null>(null);
+  const countdownValueRef = useRef(0);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const recorderStreamRef = useRef<MediaStream | null>(null);
+  const recordOwnedTracksRef = useRef<MediaStreamTrack[]>([]);
+  const recordChunksRef = useRef<Blob[]>([]);
+  const recordTimerRef = useRef<number | null>(null);
+  const recordStartedRef = useRef(0);
+  const recordUrlRef = useRef<string | null>(null);
 
   const words = useMemo(() => splitWords(script), [script]);
-  const wordCount = words.length;
+  const runStats = capabilityRunners.read(script, wpm);
+  const wordCount = runStats.wordCount;
   const totalSeconds = useMemo(() => readTimeSeconds(wordCount, wpm), [wordCount, wpm]);
   const hasScript = wordCount > 0;
   const position = totalSeconds > 0 ? Math.min(elapsed / totalSeconds, 1) : 0;
@@ -92,6 +109,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
   const primaryLabel = (() => {
     if (counting !== null) return t.toolCountdownStart.replace("{seconds}", String(counting));
     if (status === "reading") return t.toolPause;
+    if (status === "paused") return t.toolResume;
     if (!hasScript) return t.toolStartEmpty;
     return t.toolStart;
   })();
@@ -162,47 +180,73 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
   const stopCamera = useCallback(() => {
     streamRef.current?.getTracks().forEach((trackItem) => trackItem.stop());
     streamRef.current = null;
+    if (camVideoRef.current) camVideoRef.current.srcObject = null;
   }, []);
 
   const startCamera = useCallback(async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError(t.toolCameraError);
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true });
       streamRef.current = stream;
       setCameraError(null);
-      if (stageRef.current) {
-        const video = stageRef.current.querySelector("video");
-        if (video) {
-          video.srcObject = stream;
-          await video.play().catch(() => undefined);
-        }
+      const video = camVideoRef.current;
+      if (video) {
+        video.srcObject = stream;
+        await video.play().catch(() => undefined);
       }
     } catch {
       setCameraError(t.toolCameraError);
     }
   }, [t.toolCameraError]);
 
-  useEffect(() => stopCamera, [stopCamera]);
+  /* ── The countdown: accurate interval-free timeout chain, always cleaned up ── */
+  const clearCountdown = useCallback(() => {
+    if (countdownTimerRef.current !== null) {
+      window.clearTimeout(countdownTimerRef.current);
+      countdownTimerRef.current = null;
+    }
+  }, []);
 
-  /* ── The countdown: "Ready — 3 — 2 — 1 — Reading" ─────────────────────────── */
+  const finishCountdown = useCallback((resetPosition: boolean) => {
+    countdownTimerRef.current = null;
+    setCounting(null);
+    if (resetPosition) setElapsed(0);
+    setStatus("reading");
+    track("task_start", { tool: "teleprompter-stage", method: "read" });
+    beginLoop();
+  }, [beginLoop, track]);
+
   const beginCountdown = useCallback(
-    (from: number) => {
+    (from: number, resetPosition: boolean) => {
+      clearCountdown();
       setCounting(from);
-      window.setTimeout(() => {
-        if (from > 1) {
-          setCounting((current) => (current === from ? from - 1 : current));
-          return;
-        }
-        setCounting(null);
-        setStatus("reading");
-        setElapsed(0);
-        track("task_start", { tool: "teleprompter-stage", method: "read" });
-        beginLoop();
-      }, 1000);
+      countdownValueRef.current = from;
+      const step = (value: number) => {
+        countdownTimerRef.current = window.setTimeout(() => {
+          if (value <= 1) {
+            finishCountdown(resetPosition);
+            return;
+          }
+          const next = value - 1;
+          countdownValueRef.current = next;
+          setCounting(next);
+          step(next);
+        }, 1000);
+      };
+      step(from);
     },
-    [beginLoop, track],
+    [clearCountdown, finishCountdown],
   );
 
   const handlePrimary = useCallback(() => {
+    if (counting !== null) {
+      clearCountdown();
+      setCounting(null);
+      return;
+    }
     if (status === "reading") {
       setStatus("paused");
       stopLoop();
@@ -215,31 +259,31 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
       return;
     }
     setStageError(null);
-    if (countdown > 0) beginCountdown(countdown);
-    else {
+    if (countdown > 0) {
+      beginCountdown(countdown, status !== "paused" && elapsed === 0);
+    } else {
+      if (status !== "paused") setElapsed(0);
       setStatus("reading");
-      setElapsed(0);
       track("task_start", { tool: "teleprompter-stage", method: "read" });
       beginLoop();
     }
-  }, [beginCountdown, beginLoop, countdown, hasScript, status, stopLoop, t.toolErrorEmpty, track]);
+  }, [beginCountdown, beginLoop, clearCountdown, counting, countdown, elapsed, hasScript, status, stopLoop, t.toolErrorEmpty, track]);
+
+  const seekTo = useCallback(
+    (ratio: number) => {
+      const clamped = Math.min(1, Math.max(0, ratio));
+      setElapsed(clamped * ((words.length / wpm) * 60));
+    },
+    [words.length, wpm],
+  );
 
   const handleStop = useCallback(() => {
+    clearCountdown();
     stopLoop();
     setStatus("empty");
     setCounting(null);
     setElapsed(0);
-  }, [stopLoop]);
-
-  const seekTo = useCallback(
-    (nextSeconds: number) => {
-      const clamped = Math.max(0, Math.min(nextSeconds, totalSeconds || 0));
-      setElapsed(clamped);
-      if (status === "empty") setStatus("paused");
-      lastFrameRef.current = 0;
-    },
-    [status, totalSeconds],
-  );
+  }, [clearCountdown, stopLoop]);
 
   /* Space plays or pauses while the tool has focus; the arrows move a second. */
   const handleKeyDown = useCallback(
@@ -276,6 +320,144 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
     }
   }, [elapsed, status, stopLoop, totalSeconds, track]);
 
+  /* ── Microphone: opt-in audio capture, released on toggle-off and unmount ── */
+  const stopMic = useCallback(() => {
+    micStreamRef.current?.getTracks().forEach((trackItem) => trackItem.stop());
+    micStreamRef.current = null;
+  }, []);
+
+  const startMic = useCallback(async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setRecordError(t.toolRecordError);
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micStreamRef.current = stream;
+      setRecordError(null);
+    } catch {
+      setRecordError(t.toolRecordError);
+    }
+  }, [t.toolRecordError]);
+
+  const releaseRecordTracks = useCallback(() => {
+    recordOwnedTracksRef.current.forEach((trackItem) => {
+      try { trackItem.stop(); } catch { /* already stopped */ }
+    });
+    recordOwnedTracksRef.current = [];
+    recorderStreamRef.current = null;
+    stopCamera();
+    stopMic();
+    setCameraOn(false);
+    setMicOn(false);
+  }, [stopCamera, stopMic]);
+
+  const clearRecordTimer = useCallback(() => {
+    if (recordTimerRef.current !== null) {
+      window.clearInterval(recordTimerRef.current);
+      recordTimerRef.current = null;
+    }
+  }, []);
+
+  const startRecording = useCallback(() => {
+    setRecordError(null);
+    if (typeof MediaRecorder === "undefined") {
+      setRecordError(t.toolRecordError);
+      return;
+    }
+    const sources: MediaStreamTrack[] = [];
+    if (cameraOn && streamRef.current) sources.push(...streamRef.current.getVideoTracks());
+    if (micOn) {
+      if (micStreamRef.current) sources.push(...micStreamRef.current.getAudioTracks());
+    }
+    if (sources.length === 0) {
+      setRecordError(t.toolRecordNeedSource);
+      return;
+    }
+    try {
+      const combined = new MediaStream(sources);
+      recorderStreamRef.current = combined;
+      recordOwnedTracksRef.current = sources;
+      recordChunksRef.current = [];
+      const mimeType = sources.some((item) => item.kind === "video")
+        ? ["video/webm;codecs=vp9,opus", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m)) || ""
+        : ["audio/webm;codecs=opus", "audio/webm"].find((m) => MediaRecorder.isTypeSupported(m)) || "";
+      const recorder = mimeType ? new MediaRecorder(combined, { mimeType }) : new MediaRecorder(combined);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) recordChunksRef.current.push(event.data);
+      };
+      recorder.onstop = () => {
+        clearRecordTimer();
+        setRecording(false);
+        const type = recorder.mimeType || mimeType || "video/webm";
+        const blob = new Blob(recordChunksRef.current, { type });
+        recordChunksRef.current = [];
+        releaseRecordTracks();
+        if (recordUrlRef.current) URL.revokeObjectURL(recordUrlRef.current);
+        const url = URL.createObjectURL(blob);
+        recordUrlRef.current = url;
+        setRecordUrl(url);
+        setRecordFileName(type.includes("audio") ? "teleprompter-audio.webm" : "teleprompter-recording.webm");
+      };
+      recordStartedRef.current = Date.now();
+      setRecordSeconds(0);
+      recorder.start(250);
+      recordTimerRef.current = window.setInterval(() => {
+        setRecordSeconds(Math.floor((Date.now() - recordStartedRef.current) / 1000));
+      }, 250);
+      setRecording(true);
+      track("task_start", { tool: "teleprompter-stage", method: "local_record" });
+    } catch {
+      clearRecordTimer();
+      setRecording(false);
+      releaseRecordTracks();
+      setRecordError(t.toolRecordError);
+    }
+  }, [cameraOn, clearRecordTimer, micOn, releaseRecordTracks, t.toolRecordError, t.toolRecordNeedSource]);
+
+  const stopRecording = useCallback(() => {
+    const recorder = recorderRef.current;
+    if (recorder && recorder.state !== "inactive") {
+      recorder.stop();
+    } else {
+      clearRecordTimer();
+      setRecording(false);
+      releaseRecordTracks();
+    }
+    recorderRef.current = null;
+  }, [clearRecordTimer, releaseRecordTracks]);
+
+  const discardRecording = useCallback(() => {
+    if (recordUrlRef.current) URL.revokeObjectURL(recordUrlRef.current);
+    recordUrlRef.current = null;
+    setRecordUrl(null);
+    setRecordSeconds(0);
+  }, []);
+
+  /* Release every camera, microphone, timer and object URL on unmount. */
+  useEffect(() => {
+    return () => {
+      stopLoop();
+      if (countdownTimerRef.current !== null) window.clearTimeout(countdownTimerRef.current);
+      if (recordTimerRef.current !== null) window.clearInterval(recordTimerRef.current);
+      streamRef.current?.getTracks().forEach((trackItem) => trackItem.stop());
+      streamRef.current = null;
+      micStreamRef.current?.getTracks().forEach((trackItem) => trackItem.stop());
+      micStreamRef.current = null;
+      recordOwnedTracksRef.current.forEach((trackItem) => trackItem.stop());
+      recordOwnedTracksRef.current = [];
+      const rec = recorderRef.current;
+      if (rec && rec.state !== "inactive") {
+        rec.ondataavailable = null;
+        rec.onstop = null;
+        try { rec.stop(); } catch { /* already stopped */ }
+      }
+      recorderRef.current = null;
+      if (recordUrlRef.current) URL.revokeObjectURL(recordUrlRef.current);
+    };
+  }, [stopLoop]);
+
   const mirrorStyle = mirror ? { transform: "scaleX(-1)" } : undefined;
   const statusLine =
     counting !== null
@@ -296,6 +478,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
     >
       {title ? <h1 id="tool-title">{title}</h1> : null}
       {intro ? <p className="ss-lede">{intro}</p> : null}
+      <div data-capability={teleprompterStage.id} data-operation={teleprompterStage.operation}>
       <ToolFrame
         state={
           counting !== null || status === "reading"
@@ -383,22 +566,40 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
                   />
                 </Field>
                 <Field label={t.toolCameraLabel} htmlFor="prompter-camera">
+                  <select
+                    id="prompter-camera"
+                    name="cameraoperation"
+                    value={cameraOn ? "on" : "off"}
+                    onChange={(event) => {
+                      const next = event.target.value === "on";
+                      setCameraOn(next);
+                      if (next) void startCamera();
+                      else stopCamera();
+                    }}
+                  >
+                    <option value="off">Off — read only</option>
+                    <option value="on">Record local video</option>
+                  </select>
+                  <p className="ss-hint">{t.toolCameraHint}</p>
+                </Field>
+              </Fields>
+              <Fields data-columns="2">
+                <Field label={t.toolMicLabel} htmlFor="prompter-mic">
                   <label className="ss-check">
                     <input
-                      id="prompter-camera"
-                      name="cameraoperation"
+                      id="prompter-mic"
+                      name="microphone"
                       type="checkbox"
-                      checked={cameraOn}
+                      checked={micOn}
                       onChange={(event) => {
                         const next = event.target.checked;
-                        setCameraOn(next);
-                        if (next) void startCamera();
-                        else stopCamera();
+                        setMicOn(next);
+                        if (next) void startMic();
+                        else stopMic();
                       }}
                     />
-                    <span>{t.toolCameraOn}</span>
+                    <span>{t.toolMicOn}</span>
                   </label>
-                  <p className="ss-hint">{t.toolCameraHint}</p>
                 </Field>
               </Fields>
             </details>
@@ -411,7 +612,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
             >
               {primaryLabel}
             </PrimaryAction>
-            {(counting !== null || status === "reading") && (
+            {(counting !== null || status !== "empty") && (
               <button type="button" className="ss-secondary" onClick={handleStop}>
                 {t.toolStop}
               </button>
@@ -428,9 +629,10 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
             data-mirrored={mirror ? "on" : undefined}
             ref={stageRef}
             tabIndex={-1}
-            aria-hidden="true"
+            data-tool-output="teleprompter-stage"
           >
-            <video className="tp-cam" muted playsInline autoPlay />
+            {cameraOn ? <video ref={camVideoRef} className="tp-cam" muted playsInline autoPlay aria-label={t.toolCameraLabel} /> : null}
+            <div className="tp-scroll" ref={scrollRef}>
             <div className="tp-words" style={mirrorStyle}>
               {words.map((word, index) => (
                 <span
@@ -440,6 +642,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
                   {word}
                 </span>
               ))}
+            </div>
             </div>
             <span className="tp-band" />
           </div>
@@ -472,24 +675,44 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
               />
             </label>
           </div>
+
+          <div className="ss-tool-part tp-record">
+            <div className="ss-cluster">
+              {!recording ? (
+                <button type="button" className="ss-secondary" onClick={startRecording}>
+                  {t.toolRecordStart}
+                </button>
+              ) : (
+                <button type="button" className="ss-secondary" onClick={stopRecording}>
+                  {t.toolRecordStop} ({formatClock(recordSeconds)})
+                </button>
+              )}
+              {recordUrl && !recording ? (
+                <>
+                  <a className="ss-button" href={recordUrl} download={recordFileName}>
+                    {t.toolRecordDownload}
+                  </a>
+                  <button type="button" className="ss-secondary" onClick={discardRecording}>
+                    {t.toolRecordDiscard}
+                  </button>
+                </>
+              ) : null}
+            </div>
+            <p className="ss-hint">{recording ? `${t.toolRecordLive} ${formatClock(recordSeconds)}` : t.toolRecordHint}</p>
+            {recordError ? <p className="ss-error" role="alert">{recordError}</p> : null}
+            {recordUrl && !recording ? (
+              <video
+                className="tp-record-preview"
+                src={recordUrl}
+                controls
+                playsInline
+                aria-label={t.toolRecordPreviewLabel}
+              />
+            ) : null}
+          </div>
         </div>
       </ToolFrame>
-
-      {/* The result: the reading just finished, with what the entry plan adds. */}
-      <OfferCard
-        moment="result"
-        variant="strong"
-        title={t.toolOfferTitle}
-        bullets={[t.toolOfferBullet1, t.toolOfferBullet2, t.toolOfferBullet3]}
-        offer={{
-          id: OFFER_ID,
-          tierId: "prompter-pro",
-          button: t.toolOfferButton,
-          terms: t.toolOfferTerms,
-          href: "/api/pay/checkout?plan=prompter-pro",
-        }}
-        experiment={{ id: "prompter-result-offer", variant: "A" }}
-      />
+      </div>
     </Section>
   );
 }

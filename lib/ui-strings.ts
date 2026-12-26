@@ -23,6 +23,17 @@ export type UiStrings = {
   toolCameraHint: string;
   toolCameraOn: string;
   toolCameraError: string;
+  toolMicLabel: string;
+  toolMicOn: string;
+  toolRecordStart: string;
+  toolRecordStop: string;
+  toolRecordDiscard: string;
+  toolRecordDownload: string;
+  toolRecordLive: string;
+  toolRecordHint: string;
+  toolRecordError: string;
+  toolRecordNeedSource: string;
+  toolRecordPreviewLabel: string;
   toolStart: string;
   toolStartEmpty: string;
   toolPause: string;
@@ -106,6 +117,17 @@ const en: UiStrings = {
   toolCameraHint: "Shows your face in the corner while you read, for framed takes.",
   toolCameraOn: "Camera on",
   toolCameraError: "The camera could not start. Check the browser's camera permission and try again.",
+  toolMicLabel: "Microphone",
+  toolMicOn: "Record microphone audio",
+  toolRecordStart: "Start recording",
+  toolRecordStop: "Stop recording",
+  toolRecordDiscard: "Discard recording",
+  toolRecordDownload: "Download recording",
+  toolRecordLive: "Recording",
+  toolRecordHint: "The recording stays on this device. Nothing is uploaded.",
+  toolRecordError: "Recording could not start. Check the browser's camera and microphone permissions and try again.",
+  toolRecordNeedSource: "Turn on the camera or the microphone under More options before recording.",
+  toolRecordPreviewLabel: "Preview of your local recording",
   toolStart: "Start reading",
   toolStartEmpty: "Add a script to start",
   toolPause: "Pause",
@@ -168,87 +190,7 @@ const en: UiStrings = {
   pricingTableWhat: "What you get",
 };
 
-const zh: UiStrings = {
-  toolTitle: "免费在线提词器",
-  toolLead: "粘贴讲稿，设定语速，照着舞台上的文字读。内容不会离开这个浏览器。",
-  toolFrameLabel: "提词器控件与舞台",
-  toolScriptLabel: "讲稿",
-  toolScriptHint: "粘贴或输入你要读的文字，它们只留在这个浏览器里。",
-  toolScriptPlaceholder: "在这里粘贴讲稿……",
-  toolWpmLabel: "每分钟词数",
-  toolWpmUnit: "词/分",
-  toolMirrorLabel: "镜像",
-  toolMirrorOn: "已镜像",
-  toolMirrorOff: "关闭",
-  toolMoreLabel: "更多选项",
-  toolCountdownLabel: "倒计时",
-  toolSecondsUnit: "秒",
-  toolCameraLabel: "人脸摄像头",
-  toolCameraHint: "朗读时把你的脸显示在角落，方便对镜拍摄。",
-  toolCameraOn: "摄像头已开",
-  toolCameraError: "摄像头无法启动。请检查浏览器的摄像头权限后重试。",
-  toolStart: "开始朗读",
-  toolStartEmpty: "先粘贴讲稿再开始",
-  toolPause: "暂停",
-  toolResume: "继续",
-  toolStop: "停止",
-  toolCountdownStart: "准备 — {seconds}",
-  toolStatusEmpty: "还没有讲稿。在上面粘贴一段，然后按“开始朗读”。",
-  toolStatusReady: "就绪。按“开始朗读”开始。",
-  toolStatusReading: "朗读中。空格暂停，方向键前后五秒。",
-  toolStatusPaused: "已暂停。按“继续”接着读。",
-  toolErrorEmpty: "开始朗读前请先粘贴讲稿。",
-  toolWords: "词数",
-  toolReadTime: "朗读时长",
-  toolPosition: "进度",
-  toolSeek: "拖动进度",
-  toolSampleLabel: "试用示例",
-  toolOfferTitle: "不用守着这个浏览器标签页",
-  toolOfferBullet1: "把讲稿存进账号，在任何设备上打开。",
-  toolOfferBullet2: "更大的舞台字号，拍摄时用遥控开始。",
-  toolOfferBullet3: "朗读时舞台上没有广告。",
-  toolOfferButton: "开通 Pro — 首月免费",
-  toolOfferTerms: "之后 $6/月，可随时取消",
-  faqTitle: "常见问题",
-  backToToolTitle: "回到工具",
-  backToToolBody: "本页讲的都是在浏览器里朗读自己的讲稿。工具就在那里完成这件事。",
-  backToToolAction: "打开提词器",
-
-  navHome: "提词器",
-  navPricing: "定价",
-  navContact: "联系我们",
-  navPrivacy: "隐私",
-  navPrimary: "主导航",
-  brandHomeLabel: "免费在线提词器 — 首页",
-  planBadge: "免费版",
-  menuOpen: "打开菜单",
-  menuClose: "关闭菜单",
-  skipToContent: "跳到提词器",
-  footerSmallprint: "在你的浏览器里、在本设备上运行。无需账号、无水印、不上传。",
-
-  contactFormTitle: "发送消息",
-  contactEmailLabel: "用于回复的邮箱",
-  contactEmailPlaceholder: "you@example.com",
-  contactMessageLabel: "你的消息",
-  contactMessagePlaceholder: "发生了什么、你用的哪个浏览器、你原本期待什么。",
-  contactSubmit: "发送消息",
-  contactSendingButton: "发送中…",
-  contactSending: "正在发送你的消息…",
-  contactSent: "消息已保存。我们会回复你留下的邮箱。",
-  contactFailed: "消息未能保存，请再试一次。",
-  contactEmpty: "请先写下你的消息再发送。",
-
-  pricingMonthly: "按月",
-  pricingYearly: "按年",
-  pricingFreeCta: "打开提词器",
-  pricingProCta: "开始 7 天免费试用",
-  pricingLifetimeCta: "购买 Pro 终身版",
-  pricingRecommended: "推荐",
-  pricingTablePlan: "套餐",
-  pricingTableWhat: "你得到什么",
-};
-
-const strings: Record<string, UiStrings> = { en, zh };
+const strings: Record<string, UiStrings> = { en };
 
 /** The site's words for a language, falling back to English. */
 export function uiStringsFor(language?: string): UiStrings {
