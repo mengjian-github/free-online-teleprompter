@@ -496,6 +496,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
             <Field label={t.toolScriptLabel} htmlFor="prompter-script">
               <textarea
                 id="prompter-script"
+                data-tool-input="script"
                 name="script"
                 value={script}
                 onChange={(event) => {
@@ -516,6 +517,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
               <Field label={t.toolWpmLabel} htmlFor="prompter-wpm" value={`${wpm} ${t.toolWpmUnit}`}>
                 <input
                   id="prompter-wpm"
+                  data-tool-input="wordsperminute"
                   name="wordsperminute"
                   type="number"
                   inputMode="numeric"
@@ -532,6 +534,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
               <Field label={t.toolMirrorLabel} htmlFor="prompter-mirror" value={mirror ? t.toolMirrorOn : t.toolMirrorOff}>
                 <select
                   id="prompter-mirror"
+                  data-tool-input="mirror"
                   name="mirror"
                   value={mirror ? "horizontal" : "off"}
                   onChange={(event) => setMirror(event.target.value === "horizontal")}
@@ -552,6 +555,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
                 >
                   <input
                     id="prompter-countdown"
+                    data-tool-input="countdown"
                     name="countdown"
                     type="number"
                     inputMode="numeric"
@@ -568,6 +572,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
                 <Field label={t.toolCameraLabel} htmlFor="prompter-camera">
                   <select
                     id="prompter-camera"
+                    data-tool-input="cameraoperation"
                     name="cameraoperation"
                     value={cameraOn ? "on" : "off"}
                     onChange={(event) => {
