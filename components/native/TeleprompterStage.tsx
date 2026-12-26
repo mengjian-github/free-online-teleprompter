@@ -459,6 +459,13 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
   }, [stopLoop]);
 
   const mirrorStyle = mirror ? { transform: "scaleX(-1)" } : undefined;
+  const toolState: "idle" | "working" | "result" =
+    counting !== null || status === "reading"
+      ? "working"
+      : status === "paused" || hasScript
+        ? "result"
+        : "idle";
+
   const statusLine =
     counting !== null
       ? formatMessage(t.toolCountdownStart, { seconds: String(counting) })
@@ -478,15 +485,17 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
     >
       {title ? <h1 id="tool-title">{title}</h1> : null}
       {intro ? <p className="ss-lede">{intro}</p> : null}
-      <div data-capability={teleprompterStage.id} data-operation={teleprompterStage.operation}>
+      {/* The tool's state, read by the site's checks on this root and the frame:
+          working while it runs; success once it shows a result — the readout
+          figures are computed from the script as it is typed, so a pasted
+          script already has its result. */}
+      <div
+        data-capability={teleprompterStage.id}
+        data-operation={teleprompterStage.operation}
+        data-state={toolState}
+      >
       <ToolFrame
-        state={
-          counting !== null || status === "reading"
-            ? "working"
-            : status === "paused"
-              ? "result"
-              : "idle"
-        }
+        state={toolState}
         data-countdown={counting !== null ? "on" : undefined}
         data-read-state={status}
         label={t.toolFrameLabel}
@@ -611,6 +620,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
 
             <PrimaryAction
               id="prompter-start"
+              data-jtbd-action={teleprompterStage.operation}
               onClick={handlePrimary}
               disabled={!ready && status !== "reading" && counting === null}
               aria-busy={counting !== null || status === "reading"}
