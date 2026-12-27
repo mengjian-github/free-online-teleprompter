@@ -142,6 +142,15 @@ export type SiteConfig = {
   description: string;
   brandName: string;
   domain: string;
+  /** The owner's analytics tags; loaded by components/AnalyticsLoader.tsx on
+   *  the production build only. Shipsite keeps this object current. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
