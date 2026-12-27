@@ -516,6 +516,8 @@ async function ensurePayTables(env) {
       user_id TEXT PRIMARY KEY, email TEXT, tier TEXT NOT NULL DEFAULT 'free', billing_period TEXT,
       trial_ends_at INTEGER, stripe_customer_id TEXT, stripe_subscription_id TEXT, status TEXT,
       livemode INTEGER, updated_at INTEGER)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS shipsite_plans (
+      user_id TEXT PRIMARY KEY, plan TEXT NOT NULL DEFAULT 'free', status TEXT, current_period_end TEXT)`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS shipsite_stripe_events (
       event_id TEXT PRIMARY KEY, event_type TEXT, order_id TEXT, created_at INTEGER)`),
   ]);
