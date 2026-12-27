@@ -496,7 +496,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
         data-read-state={status}
         label={t.toolFrameLabel}
       >
-        <div onKeyDown={handleKeyDown} data-tool-output="teleprompter-stage">
+        <div onKeyDown={handleKeyDown}>
           <div className="ss-tool-part">
             <Field label={t.toolScriptLabel} htmlFor="prompter-script">
               <textarea
@@ -634,7 +634,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
           </div>
 
           {/* The stage: the words themselves, with a focus band on the line being read. */}
-          <div className="tp-result">
+          <div className="tp-result" data-tool-output="teleprompter-stage">
           <div
             className="tp-stage"
             data-stage-state={status}

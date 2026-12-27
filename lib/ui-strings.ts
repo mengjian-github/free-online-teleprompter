@@ -60,6 +60,7 @@ export type UiStrings = {
   backToToolTitle: string;
   backToToolBody: string;
   backToToolAction: string;
+  closingAction?: string;
 
   /* ── The chrome ───────────────────────────────────────────────────────── */
   navHome: string;
