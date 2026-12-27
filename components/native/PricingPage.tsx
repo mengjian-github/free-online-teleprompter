@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Faq, Section } from "@/components/Layout";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -56,8 +55,8 @@ const MONTHLY: Tier = {
 const ANNUAL: Tier = {
   id: "pro-annual",
   name: "Pro",
-  price: "$5.00",
-  per: "per month, billed yearly",
+  price: "$59.99",
+  per: "per year (billed yearly)",
   sub: "$59.99/year — save 50%",
   terms: "Billed once a year at $59.99. Cancel anytime.",
   bullets: [
@@ -115,9 +114,7 @@ function PlanCard({
         ))}
       </ul>
       {tier.checkout ? (
-        <span className="ss-btn ss-btn-primary pg-plan__cta" aria-disabled="true">
-          {cta}
-        </span>
+        <p className="pg-plan__soon">Coming soon</p>
       ) : (
         <a className="ss-btn ss-btn-primary pg-plan__cta" href={tier.href}>
           {cta}
@@ -135,8 +132,7 @@ function PlanCard({
 export default function PricingPage() {
   const t = uiStringsFor("en") as UiStrings;
   const label = (key: keyof UiStrings) => String(t[key] ?? "");
-  const [period, setPeriod] = useState<"monthly" | "yearly">("yearly");
-  const plans = period === "yearly" ? [FREE, ANNUAL] : [FREE, MONTHLY];
+  const plans = [FREE, MONTHLY, ANNUAL, LIFETIME];
   const compare = (copy.sections[1]?.items ?? []) as { title: string; body: string }[];
 
   return (
@@ -147,24 +143,6 @@ export default function PricingPage() {
           <div className="ss-container pg-head__inner">
             <h1>{copy.h1}</h1>
             <p className="ss-lead">{copy.heroText}</p>
-            <div className="pg-billing" role="group" aria-label={label("pricingMonthly")}>
-              <button
-                type="button"
-                className={`pg-billing__btn${period === "monthly" ? " is-on" : ""}`}
-                aria-pressed={period === "monthly"}
-                onClick={() => setPeriod("monthly")}
-              >
-                {label("pricingMonthly")}
-              </button>
-              <button
-                type="button"
-                className={`pg-billing__btn${period === "yearly" ? " is-on" : ""}`}
-                aria-pressed={period === "yearly"}
-                onClick={() => setPeriod("yearly")}
-              >
-                {label("pricingYearly")}
-              </button>
-            </div>
           </div>
         </section>
 
@@ -172,13 +150,8 @@ export default function PricingPage() {
           <div className="ss-container">
             <div className="pg-plans__grid">
               {plans.map((tier) => (
-                <PlanCard key={`${period}-${tier.id}`} tier={tier} label={label} checkoutLabel="" />
+                <PlanCard key={tier.id} tier={tier} label={label} checkoutLabel="" />
               ))}
-            </div>
-
-            <h2 className="pg-lifetime__title">{LIFETIME.name}</h2>
-            <div className="pg-plans__grid pg-plans__grid--single">
-              <PlanCard tier={LIFETIME} label={label} checkoutLabel="" />
             </div>
           </div>
         </section>

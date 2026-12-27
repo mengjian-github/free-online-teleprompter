@@ -28,7 +28,7 @@
       ]
     },
     {
-      "id": "speed-and-timing",
+      "id": "speed-and-delivery",
       "title": "Set a pace you can actually speak at",
       "body": "The readout under the textarea counts your words and estimates the delivery time at your chosen speed. 130 wpm is a relaxed conversational pace; 150 wpm is a lively one. Change the number and the estimate follows, so you can fit a script to the minutes you have before you ever press Start.",
       "items": [
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "id": "clean-local-recording",
+      "id": "local-camera-recording",
       "title": "Record without the script on camera",
       "body": "Camera stays off until you ask for it. When you turn it on, the video is captured in this browser and shown here — your script never appears in the frame, so the take is clean. Stop ends the capture and the stream is released immediately.",
       "items": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "id": "built-for-the-lens",
+      "id": "about",
       "title": "Built for the lens",
       "body": "The stage is designed to be read, not watched: one line held in the focus band, the next lines waiting above, the words you have already said fading below. Mirror mode turns the whole stage horizontally for a beam-splitter rig, and the reading area scales from a phone to a large monitor without reflowing your script.",
       "items": [
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "id": "next-take",
+      "id": "keep-going",
       "title": "Start your next take",
       "body": "The stage is ready when you are. Paste a script and press Start reading — nothing to install, nothing to sign up for, and no watermark on anything you record.",
       "items": []

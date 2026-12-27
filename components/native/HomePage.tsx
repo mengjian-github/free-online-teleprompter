@@ -22,7 +22,7 @@ export default function HomePage({ content, config }: { content: unknown; config
   const copy = content as HomeCopy;
   const strings = uiStringsFor("en") as UiStrings;
   const [first, ...rest] = copy.sections;
-  const closing = rest.find((section) => section.id === "next-take");
+  const closing = rest.find((section) => section.id === "keep-going");
   const body = rest.filter((section) => section !== closing);
   const points = (items: HomeSection["items"]) =>
     (items ?? [])

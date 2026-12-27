@@ -23,13 +23,34 @@ export type DocCopy = {
   ctas?: { label: string; href: string; primary?: boolean }[];
 };
 
+const LINK_RE = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+/** The copy's inline [label](target) links: rendered as anchors, never raw brackets. */
+function withLinks(text: string): ReactNode[] {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  LINK_RE.lastIndex = 0;
+  while ((match = LINK_RE.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    parts.push(
+      <a key={`l-${match.index}`} href={match[2]}>
+        {match[1]}
+      </a>,
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
 function paragraphs(body: string | undefined): ReactNode[] {
   if (!body) return [];
   return body
     .split(/\n{2,}/)
     .map((chunk) => chunk.trim())
     .filter(Boolean)
-    .map((chunk, i) => <p key={i}>{chunk}</p>);
+    .map((chunk, i) => <p key={i}>{withLinks(chunk)}</p>);
 }
 
 function itemText(item: DocItem): { head?: string; body: string } {
@@ -84,7 +105,7 @@ export default function DocPage({
                       <li key={i}>
                         {head ? <strong className="pg-doc__sub">{head}</strong> : null}
                         {head && body ? <br /> : null}
-                        {body}
+                        {withLinks(body)}
                       </li>
                     );
                   })}
@@ -98,7 +119,7 @@ export default function DocPage({
                       <li key={i}>
                         {head ? <strong className="pg-doc__sub">{head}</strong> : null}
                         {head && body ? <br /> : null}
-                        {body}
+                        {withLinks(body)}
                       </li>
                     );
                   })}

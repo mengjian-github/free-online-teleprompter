@@ -634,6 +634,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
           </div>
 
           {/* The stage: the words themselves, with a focus band on the line being read. */}
+          <div className="tp-result">
           <div
             className="tp-stage"
             data-stage-state={status}
@@ -719,6 +720,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
                 aria-label={t.toolRecordPreviewLabel}
               />
             ) : null}
+          </div>
           </div>
         </div>
       </ToolFrame>
