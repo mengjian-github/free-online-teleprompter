@@ -1,0 +1,72 @@
+{
+  "title": "Free Online Teleprompter Terms of Use",
+  "description": "Terms of Use for Free Online Teleprompter: acceptable use, content ownership, paid plans and cancellation, warranty limits, liability and non-affiliation.",
+  "h1": "Terms of Use",
+  "heroText": "By using Free Online Teleprompter, you agree to these Terms of Use. If you do not agree, please do not use the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use and your content",
+      "body": "You keep ownership of every script and recording you make. You are responsible for having the rights to the words, images and material you read or record.",
+      "items": [
+        {
+          "title": "Lawful, fair use",
+          "body": "Do not use the site to break the law, infringe rights, distribute harmful code, probe security controls, or interfere with other visitors' access to the service."
+        },
+        {
+          "title": "Local responsibility",
+          "body": "Scripts and videos live on your device. Keep your own copies of work you care about, because clearing browser storage or changing devices does not create a cloud backup."
+        }
+      ]
+    },
+    {
+      "id": "paid-terms",
+      "title": "Plans, billing and termination",
+      "body": "The Free plan runs without an account. Paid Pro plans are for one account's local cue sheets and presentation presets, not shared team workspaces or cloud storage.",
+      "items": [
+        {
+          "title": "Subscriptions and lifetime purchases",
+          "body": "Paid subscriptions renew on the billing period you choose unless cancelled, and Pro Lifetime is a one-time purchase. The hosted checkout states any applicable tax and shows the charge before you pay."
+        },
+        {
+          "title": "Cancellation and stopping use",
+          "body": "You can cancel a renewing plan from your account to stop future charges. You may stop using the site at any time. We may suspend access if you breach these terms, and paid orders follow our [refund policy](/refund/)."
+        },
+        {
+          "title": "Full plan details",
+          "body": "Prices, trial eligibility and plan limits are listed on the [pricing page](/pricing/). Cancellation terms do not erase the payment provider's records."
+        }
+      ]
+    },
+    {
+      "id": "warranty-liability-independence",
+      "title": "Warranties, liability and independence",
+      "body": "The service is provided as is, without warranties of uninterrupted availability, error-free playback, specific recording quality or any guaranteed result.",
+      "items": [
+        {
+          "title": "Limitation of liability",
+          "body": "To the maximum extent permitted by law, Free Online Teleprompter is not liable for indirect, incidental or consequential loss, or for scripts or local recordings lost from your device. Nothing here excludes rights or liability that applicable law does not allow to be excluded."
+        },
+        {
+          "title": "Independent and non-affiliated",
+          "body": "This is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by any brand named on it, including Zoom, YouTube, Google or Stripe. Questions go to our [contact page](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "Free Online Teleprompter"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Free Online Teleprompter"
+    },
+    "mainEntityOfPage": "https://freeonlineteleprompter.net/terms/"
+  }
+}

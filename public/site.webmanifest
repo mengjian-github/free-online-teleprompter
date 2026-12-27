@@ -1,0 +1,16 @@
+{
+  "name": "Free Online Teleprompter",
+  "short_name": "Free Online Teleprompter",
+  "description": "Free online teleprompter: paste your script, read it with smooth auto-scroll and mirror mode, and optionally record your webcam locally. No sign-up, no watermark.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f4ee",
+  "theme_color": "#f7f4ee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

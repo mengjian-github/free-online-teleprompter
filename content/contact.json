@@ -1,0 +1,57 @@
+{
+  "title": "Free Online Teleprompter Contact & Support",
+  "description": "Contact Free Online Teleprompter through our message form for playback bugs, camera recording issues, Pro billing questions, or privacy and deletion requests.",
+  "h1": "Contact & Support",
+  "heroText": "Use the message form on this page to reach Free Online Teleprompter. Messages are kept for the site's owner to review.",
+  "ctas": [
+    {
+      "label": "Back to the teleprompter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "The more specific your note, the faster we can reproduce what you saw. Choose the closest topic below and put the details in the form.",
+      "items": [
+        {
+          "title": "Wrong reading or import result",
+          "body": "Tell us your browser and version, whether you pasted text or imported a local TXT file, the input excerpt involved, what happened on screen, and the result you expected."
+        },
+        {
+          "title": "Camera or download problem",
+          "body": "Give your browser and operating system, the permission state your browser reported, the video container offered for download, and the exact error message. Never include payment card numbers."
+        },
+        {
+          "title": "Pro, trial, billing or refunds",
+          "body": "Include the email on your account, your plan and purchase date or receipt reference, and what you expected to be charged or unlocked. Read [plan terms](/pricing/) before sending a duplicate order."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "State the account email and whether you want access to, correction of, or deletion of account records. Our [privacy policy](/privacy/) explains what the site holds and what never leaves your browser."
+        }
+      ]
+    },
+    {
+      "id": "limits-of-help",
+      "title": "What we cannot fix from here",
+      "body": "Because reading and recording stay on your device, the owner cannot retrieve a browser-local script or video you deleted. We also cannot change your bank's card decision or Zoom and YouTube account settings."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact & Support",
+    "author": {
+      "@type": "Organization",
+      "name": "Free Online Teleprompter"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Free Online Teleprompter"
+    },
+    "mainEntityOfPage": "https://freeonlineteleprompter.net/contact/"
+  }
+}

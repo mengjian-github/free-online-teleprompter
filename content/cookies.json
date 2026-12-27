@@ -1,0 +1,65 @@
+{
+  "title": "Cookie Policy — Free Online Teleprompter",
+  "description": "How Free Online Teleprompter uses cookies, browser storage and local device data, plus how to control or delete them.",
+  "h1": "Cookie Policy",
+  "heroText": "This policy explains what cookies and browser storage Free Online Teleprompter uses on freeonlineteleprompter.net, why they are there, and how you can clear them. Your script text and local recordings are not placed in cookies.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-and-local-storage",
+      "title": "Cookies vs. browser storage",
+      "body": "Cookies are small files a website asks your browser to keep and send back with requests. Browser storage (localStorage) stays on your device and is read by the site without being attached to every request. Free Online Teleprompter uses browser storage for on-device work and relies on cookies mainly where an account session or payment flow needs them.",
+      "items": [
+        {
+          "title": "Session and security cookies",
+          "body": "If you sign in for Pro features, these keep your session authenticated and help protect account actions. They are tied to the signed-in session rather than to your script."
+        },
+        {
+          "title": "Checkout cookies",
+          "body": "When you open Stripe Checkout to buy a plan, Stripe may set its own cookies on its checkout pages for fraud prevention, security and payment processing. Stripe's own policy governs those cookies."
+        }
+      ]
+    },
+    {
+      "id": "local-script-data",
+      "title": "What stays on your device",
+      "body": "Reading a script works without an account, and local browser storage is used to keep the tool convenient on the same device. Clearing that storage removes saved local settings or cue sheets from this browser, so export or copy anything you want to keep first.",
+      "items": [
+        {
+          "title": "Scripts and TXT import",
+          "body": "Pasting a script or using TXT import to read locally does not put the script text into cookies. Deleting site data in your browser clears locally saved text and preferences for that browser profile."
+        },
+        {
+          "title": "Presentation settings",
+          "body": "Saved presentation presets and reading position belong to the browser profile where you made them. They do not follow you automatically to another browser or computer."
+        },
+        {
+          "title": "Camera recordings",
+          "body": "Recorded video is produced locally for replay and download. It is not written into a cookie; save the downloaded file where you want to keep it before clearing browser data."
+        }
+      ]
+    },
+    {
+      "id": "managing-cookies",
+      "title": "How to control cookies",
+      "body": "Most browsers let you view, block or delete cookies for a single site under privacy or site-settings controls. Blocking all cookies for this domain can prevent account sign-in or checkout from completing, while ordinary local reading still runs without a paid account. Private-browsing windows usually discard stored site data when closed."
+    },
+    {
+      "id": "questions-about-privacy",
+      "title": "Questions and policy changes",
+      "body": "For details on scripts, webcam permissions and recordings, read our [privacy policy](/privacy/). If a privacy or cookie setting behaves unexpectedly, write through the [contact form](/contact/) with your browser name and what happened, without including private script text. Material changes to this policy will be posted on this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://freeonlineteleprompter.net/cookies/"
+  }
+}

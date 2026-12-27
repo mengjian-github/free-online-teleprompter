@@ -1,0 +1,93 @@
+{
+  "h1": "Free Online Teleprompter",
+  "hero": {
+    "title": "Free Online Teleprompter",
+    "h1": "Free Online Teleprompter",
+    "description": "Paste your script and read at your own pace. No sign-up, no watermark, no upload — your words stay in this browser.",
+    "eyebrow": "",
+    "heroText": "",
+    "ctas": []
+  },
+  "design": {
+    "background": "#06070d",
+    "surface": "#0e1321",
+    "text": "#f5f7fa",
+    "accent": "#8fe3ff",
+    "font": "DM Sans"
+  },
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "How the reading stage works",
+      "body": "Type or paste your script, set the speed you want to speak at, and press Start reading. The stage scrolls your lines through the warm focus band at that pace — pause, resume and scrub through the slider or the keyboard at any time. Mirror mode flips the text for reading through glass, and the countdown gives you three seconds before the first line.",
+      "items": [
+        "Speed in words per minute, with the live read time beside it",
+        "Pause, resume and seek with Space and arrow keys",
+        "Mirror for teleprompter glass, camera off by default",
+        "Script text never leaves this browser"
+      ]
+    },
+    {
+      "id": "speed-and-timing",
+      "title": "Set a pace you can actually speak at",
+      "body": "The readout under the textarea counts your words and estimates the delivery time at your chosen speed. 130 wpm is a relaxed conversational pace; 150 wpm is a lively one. Change the number and the estimate follows, so you can fit a script to the minutes you have before you ever press Start.",
+      "items": [
+        "Word count and estimated delivery time update as you type",
+        "Try it: a 15-word sample at 130 wpm reads in about 8 seconds",
+        "Countdown of 0 to 10 seconds before the first line"
+      ]
+    },
+    {
+      "id": "clean-local-recording",
+      "title": "Record without the script on camera",
+      "body": "Camera stays off until you ask for it. When you turn it on, the video is captured in this browser and shown here — your script never appears in the frame, so the take is clean. Stop ends the capture and the stream is released immediately.",
+      "items": [
+        "Camera off by default; the stream opens only after a click",
+        "Recording is local — nothing is uploaded",
+        "Stop releases the camera the moment you press it"
+      ]
+    },
+    {
+      "id": "built-for-the-lens",
+      "title": "Built for the lens",
+      "body": "The stage is designed to be read, not watched: one line held in the focus band, the next lines waiting above, the words you have already said fading below. Mirror mode turns the whole stage horizontally for a beam-splitter rig, and the reading area scales from a phone to a large monitor without reflowing your script.",
+      "items": [
+        "Focus band keeps the current line centred",
+        "Full-width stage that fits any screen",
+        "Works on phone and desktop alike"
+      ]
+    },
+    {
+      "id": "next-take",
+      "title": "Start your next take",
+      "body": "The stage is ready when you are. Paste a script and press Start reading — nothing to install, nothing to sign up for, and no watermark on anything you record.",
+      "items": []
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this teleprompter really free?",
+      "answer": "Yes. Reading, pausing, seeking, mirroring and local recording are free with no sign-up and no watermark. A paid plan adds longer sessions and priority rendering when you need them."
+    },
+    {
+      "question": "Does my script get uploaded anywhere?",
+      "answer": "No. Your script, your settings and any recording stay in this browser. The site records only an anonymous summary of each job — never the text."
+    },
+    {
+      "question": "How fast should I set the speed?",
+      "answer": "130 words per minute is a relaxed conversational pace and 150 is a lively one. Set the number, watch the estimated read time, and adjust until the script fits the minutes you have."
+    },
+    {
+      "question": "Can I read through teleprompter glass?",
+      "answer": "Yes. Set Mirror to Horizontal and the whole stage flips, which is what a beam-splitter rig needs."
+    },
+    {
+      "question": "Does the camera record my script?",
+      "answer": "No. The camera stays off until you turn it on, and the script is never drawn into the video frame. The recording is local to your browser and stops the moment you press Stop."
+    },
+    {
+      "question": "What browsers does it work in?",
+      "answer": "Any current browser with JavaScript enabled. Camera recording needs a browser that supports the MediaDevices API, and it only opens after you click Start camera."
+    }
+  ]
+}
