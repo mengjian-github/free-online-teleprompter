@@ -1,4 +1,6 @@
-import { handleApi } from "./backend/site-api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/site-api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { withRuntimeHeaders } from "./backend/headers.mjs";
 import { serveStatic } from "./backend/static-assets.mjs";
 // Built into the Worker bundle by the postbuild step (dist/ → assets.json):
@@ -32,6 +34,28 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const isPreview = env.SHIPSITE_ENVIRONMENT === "preview";
+
+    // Platform sign-in bridge and Stripe relay mounts run first, before the
+    // site's own handlers and static fallback. Both return null when the path
+    // is not theirs. Never fall back to the site's direct Google handler on a
+    // broker error.
+    try {
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return withRuntimeHeaders(request, authResponse, isPreview);
+
+      const relayResponse = await handleShipsiteRelay(request, env, {
+        projectId: env.SHIPSITE_PROJECT_ID,
+        fulfill: (event, e) => fulfillStripeEvent(event, e),
+      });
+      if (relayResponse) return withRuntimeHeaders(request, relayResponse, isPreview);
+    } catch (err) {
+      console.error("auth/relay mount error", err);
+      const accept = request.headers.get("Accept") ?? "";
+      if (url.pathname.startsWith("/api/auth/") && !request.headers.get("Content-Type")?.includes("application/json") && (accept.includes("text/html") || request.headers.get("sec-fetch-mode") === "navigate")) {
+        return withRuntimeHeaders(request, Response.redirect(`${url.origin}/?sign_in=auth_unavailable`, 302), isPreview);
+      }
+      return withRuntimeHeaders(request, json({ error: "auth_unavailable" }, 503), isPreview);
+    }
 
     // API routes first.
     if (url.pathname.startsWith("/api/")) {
