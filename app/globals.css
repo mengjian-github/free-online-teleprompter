@@ -742,6 +742,27 @@ body .ss-secondary {
   background: var(--surface, transparent);
 }
 
+/* The paid-plan worked example (shared by the homepage and pricing). */
+.we-script {
+  margin: 0;
+}
+
+.we-script__label {
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+
+.we-script pre {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono, monospace);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
 .pg-plan h3 {
   margin: 0;
 }

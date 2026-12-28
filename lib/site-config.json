@@ -918,6 +918,7 @@
   ],
   "footerNote": "Free Online Teleprompter is an independent site and is not affiliated with Zoom, YouTube, Teleprompter.com, EasyPrompter or Speakflow. Scripts and recordings stay in your browser. Reading estimates are estimates, not a promise of your delivery time.",
   "contactEmail": "hello@freeonlineteleprompter.net",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -925,7 +926,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-80PNHPB0DT",
     "clarity": "zxkjuj4nyi",

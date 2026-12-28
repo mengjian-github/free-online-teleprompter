@@ -3,6 +3,7 @@ import type { UiStrings } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Section, Points, Faq, Closing } from "@/components/Layout";
 import TeleprompterStage from "./TeleprompterStage";
+import WorkedExample from "@/components/site/WorkedExample";
 
 type HomeSection = {
   id: string;
@@ -38,6 +39,7 @@ export default function HomePage({ content, config }: { content: unknown; config
       <SiteHeader />
       <main id="main">
         <TeleprompterStage t={strings} language="en" title={copy.h1} intro={copy.heroText} />
+        <WorkedExample />
         {first ? (
           <Section id={first.id} title={first.title}>
             {first.body}
