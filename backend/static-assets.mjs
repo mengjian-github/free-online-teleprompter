@@ -14,8 +14,8 @@ export function serveStatic(request, assets, opts = {}) {
   const isFile = lastSegment.includes(".");
 
   if (!isFile) {
-    if (rawPath === "/") return entry(assets, "/", opts);
-    if (rawPath.endsWith("/")) return entry(assets, rawPath, opts);
+    if (rawPath === "/") return entry(assets, "/", opts) ?? notFound(assets);
+    if (rawPath.endsWith("/")) return entry(assets, rawPath, opts) ?? notFound(assets);
     // No trailing slash: redirect to the slash form (308, same origin + query).
     return redirect(rawPath + "/" + url.search);
   }

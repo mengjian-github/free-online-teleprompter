@@ -57,6 +57,22 @@ export default {
       return withRuntimeHeaders(request, json({ error: "auth_unavailable" }, 503), isPreview);
     }
 
+    // In production the workers.dev host answers with a 301 to the site's own
+    // domain (same path + query). The preview never redirects.
+    if (!isPreview && env.NEXT_PUBLIC_SITE_URL) {
+      const siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL);
+      if (
+        url.hostname.endsWith(".workers.dev") &&
+        url.hostname !== siteUrl.hostname
+      ) {
+        return withRuntimeHeaders(
+          request,
+          Response.redirect(`${siteUrl.origin}${url.pathname}${url.search}`, 301),
+          isPreview,
+        );
+      }
+    }
+
     // API routes first.
     if (url.pathname.startsWith("/api/")) {
       try {

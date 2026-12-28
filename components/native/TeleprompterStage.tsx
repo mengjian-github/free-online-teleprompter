@@ -77,6 +77,15 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
   const [elapsed, setElapsed] = useState(0);
   const [hydrated, setHydrated] = useState(false);
   const [stageError, setStageError] = useState<string | null>(null);
+  /* A read that reached the last word invites a word of feedback. */
+  const [readDone, setReadDone] = useState(false);
+  /* One "got a result" report per attempt: the first of delivery, pause or finish. */
+  const resultSentRef = useRef(false);
+  const reportResult = useCallback((outcome: string) => {
+    if (resultSentRef.current) return;
+    resultSentRef.current = true;
+    track("task_complete", { tool: "teleprompter-stage", outcome });
+  }, []);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -250,7 +259,7 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
     if (status === "reading") {
       setStatus("paused");
       stopLoop();
-      track("task_complete", { tool: "teleprompter-stage", outcome: "paused" });
+      reportResult("paused");
       return;
     }
     if (!hasScript) {
@@ -283,6 +292,8 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
     setStatus("empty");
     setCounting(null);
     setElapsed(0);
+    resultSentRef.current = false;
+    setReadDone(false);
   }, [clearCountdown, stopLoop]);
 
   /* Space plays or pauses while the tool has focus; the arrows move a second. */
@@ -312,13 +323,16 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
 
   /* When the clock passes the last word, the reading is done. */
   useEffect(() => {
+    /* The result exists the moment the stage is delivering the words. */
+    if (status === "reading" && elapsed > 0) reportResult("delivered");
     if (status === "reading" && totalSeconds > 0 && elapsed >= totalSeconds) {
       stopLoop();
       setElapsed(totalSeconds);
       setStatus("paused");
-      track("task_complete", { tool: "teleprompter-stage", outcome: "finished" });
+      reportResult("finished");
+      setReadDone(true);
     }
-  }, [elapsed, status, stopLoop, totalSeconds, track]);
+  }, [elapsed, status, reportResult, stopLoop, totalSeconds]);
 
   /* ── Microphone: opt-in audio capture, released on toggle-off and unmount ── */
   const stopMic = useCallback(() => {
@@ -686,6 +700,13 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
               />
             </label>
           </div>
+
+          {readDone ? (
+            <p className="ss-hint tp-feedback">
+              How did your read go?{" "}
+              <a href="/contact/">Tell us — it shapes what we fix next.</a>
+            </p>
+          ) : null}
 
           <div className="ss-tool-part tp-record">
             <div className="ss-cluster">
