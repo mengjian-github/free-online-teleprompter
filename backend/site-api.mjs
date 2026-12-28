@@ -363,9 +363,17 @@ async function payRoutes(request, env, url) {
   }
   if (path === "/api/pay/webhook" && request.method === "POST") {
     const secret = env.STRIPE_WEBHOOK_SECRET;
-    if (!secret) return json({ error: "webhook_not_configured" }, 503);
     const raw = await request.text();
     const header = request.headers.get("Stripe-Signature") ?? "";
+    // Signature verification comes first. Without a signing secret no delivery
+    // can be verified, so we stop: nothing granted, nothing recorded, and no
+    // success acknowledgement the provider would take as final — a JSON
+    // refusal, never a throw, so the provider retries against a configured
+    // endpoint instead of the route failing.
+    if (!secret) {
+      console.error("webhook: STRIPE_WEBHOOK_SECRET not bound; refusing delivery without side effects");
+      return json({ error: "webhook_not_configured" }, 400);
+    }
     if (!(await stripeSignatureValid(raw, header, secret))) return json({ error: "invalid_signature" }, 400);
     let event = null;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_payload" }, 400); }

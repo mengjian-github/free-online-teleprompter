@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Faq, Section } from "@/components/Layout";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -91,12 +91,10 @@ function PlanCard({
   tier,
   label,
   checkoutLabel,
-  ready,
 }: {
   tier: Tier;
   label: (key: keyof UiStrings) => string;
   checkoutLabel: string;
-  ready: boolean;
 }) {
   const cta = label(tier.cta as keyof UiStrings);
   return (
@@ -117,20 +115,14 @@ function PlanCard({
         ))}
       </ul>
       {tier.checkout ? (
-        ready ? (
-          <a
-            className="ss-btn ss-btn-primary pg-plan__cta"
-            href={tier.href}
-            data-shipsite-checkout="true"
-            data-product={tier.id}
-          >
-            {cta}
-          </a>
-        ) : (
-          <span className="ss-btn ss-btn-primary pg-plan__cta pg-plan__cta--soon" aria-disabled="true">
-            Coming soon
-          </span>
-        )
+        <a
+          className="ss-btn ss-btn-primary pg-plan__cta"
+          href={tier.href}
+          data-shipsite-checkout="true"
+          data-product={tier.id}
+        >
+          {cta}
+        </a>
       ) : (
         <a className="ss-btn ss-btn-primary pg-plan__cta" href={tier.href}>
           {cta}
@@ -146,19 +138,6 @@ function PlanCard({
 }
 
 export default function PricingPage() {
-  const [payReady, setPayReady] = useState(false);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/pay/plan")
-      .then((r) => r.json())
-      .then((d: { checkout_available?: boolean }) => {
-        if (!cancelled) setPayReady(Boolean(d?.checkout_available));
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
   const t = uiStringsFor("en") as UiStrings;
   const label = (key: keyof UiStrings) => String(t[key] ?? "");
   const plans = [FREE, MONTHLY, ANNUAL, LIFETIME];
@@ -179,7 +158,7 @@ export default function PricingPage() {
           <div className="ss-container">
             <div className="pg-plans__grid">
               {plans.map((tier) => (
-                <PlanCard key={tier.id} tier={tier} label={label} checkoutLabel="" ready={payReady} />
+                <PlanCard key={tier.id} tier={tier} label={label} checkoutLabel="" />
               ))}
             </div>
           </div>
