@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Header, Brand, Footer } from "@/components/Layout";
 import siteConfig from "@/lib/site-config.json";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 
 // The site's own chrome: one header row (brand, nav, menu drawer) and a footer
 // that lists every page, grouped as the config writes them. Header and Footer
@@ -49,7 +50,7 @@ export function SiteHeader({ config = siteConfig, currentPath, language = "en" }
       <a className="ss-skip" href="#main">
         {t.skipToContent}
       </a>
-      <Header brand={brand} links={links} menuLabel={t.menuOpen} />
+      <Header brand={brand} links={links} menuLabel={t.menuOpen} actions={<AccountArea />} />
     </>
   );
 }

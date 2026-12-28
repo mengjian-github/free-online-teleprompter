@@ -114,7 +114,14 @@ function PlanCard({
         ))}
       </ul>
       {tier.checkout ? (
-        <p className="pg-plan__soon">Coming soon</p>
+        <a
+          className="ss-btn ss-btn-primary pg-plan__cta"
+          href={tier.href}
+          data-shipsite-checkout="true"
+          data-product={tier.id}
+        >
+          {cta}
+        </a>
       ) : (
         <a className="ss-btn ss-btn-primary pg-plan__cta" href={tier.href}>
           {cta}
