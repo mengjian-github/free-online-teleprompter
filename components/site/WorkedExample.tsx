@@ -26,10 +26,10 @@ export default function WorkedExample() {
       band
     >
       <div data-shipsite-moment="paid_example">
+        <ScriptBlock caption="The same 3-line script both sides work from:" />
         <Cards>
           <article className="pg-plan" data-example-side="free">
             <h3>Free — by hand, every session</h3>
-            <ScriptBlock caption="Session starts blank:" />
             <ul>
               <li>Paste the script again</li>
               <li>Set the pace to 150 wpm by hand</li>
@@ -38,7 +38,6 @@ export default function WorkedExample() {
           </article>
           <article className="pg-plan" data-example-side="pro">
             <h3>Pro — restored in one click</h3>
-            <ScriptBlock caption="Cue sheet saved on this device reopens:" />
             <ul>
               <li>Script: the briefing intro, as left</li>
               <li>Pace: 150 wpm</li>

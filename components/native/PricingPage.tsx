@@ -62,8 +62,7 @@ const ANNUAL: Tier = {
   terms: "Billed once a year at $59.99. Cancel anytime.",
   bullets: [
     "The same local cue-sheet and preset library as Pro monthly",
-    "Up to 100 cue sheets and 30 presets",
-    "One yearly charge of $59.99",
+    "Save 50% against paying by the month",
   ],
   cta: "pricingProCta",
   href: "/api/pay/checkout?plan=pro-annual",
@@ -78,7 +77,7 @@ const LIFETIME: Tier = {
   per: "once, no renewal",
   terms: "Paid once. Nothing renews.",
   bullets: [
-    "Local cue sheets and presentation presets on this device",
+    "Everything in Pro, kept for good",
     "No recurring charge",
     "Stays in that browser on that device",
   ],
