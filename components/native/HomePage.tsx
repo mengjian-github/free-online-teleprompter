@@ -67,8 +67,8 @@ export default function HomePage({ content, config }: { content: unknown; config
             title={closing.title}
             line={closing.body}
             action={
-              <a className="ss-primary" href="#teleprompter-stage">
-                {strings.toolStart ?? "Start reading"}
+              <a className="ss-primary" href="#tool">
+                {strings.toolStartEmpty ?? "Add a script to start"}
               </a>
             }
           />
