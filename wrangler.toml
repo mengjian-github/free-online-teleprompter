@@ -41,6 +41,11 @@ SHIPSITE_PROJECT_ID = "prj_2f71e3fb-3d0"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_EVENT_VERSION = "ver_09d3bc00-56f"
 NEXT_PUBLIC_SITE_URL = "https://prj-2f71e3fb-3d0-free-online-tel.shipsite-preview.dev"
+# Test-mode sales are open on the preview only; production opens them at go-live.
+PUBLIC_SALES_ALLOWED = "1"
+PAYMENT_TEST_PRICE_PRO_MONTHLY = "price_1UrmzAGILeKe9Uoa2JBNft6N"
+PAYMENT_TEST_PRICE_PRO_YEARLY = "price_1UrmzAGILeKe9UoaPAOiDImc"
+PAYMENT_TEST_PRICE_PRO_LIFELINE = "price_1UrmzBGILeKe9UoaqmailsWf"
 
 [[env.preview.d1_databases]]
 binding = "DB"

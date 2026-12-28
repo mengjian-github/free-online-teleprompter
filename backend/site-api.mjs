@@ -349,7 +349,7 @@ async function payRoutes(request, env, url) {
     });
   }
   if (path === "/api/pay/status" && request.method === "GET") {
-    return json({ keysBound: Boolean(paymentSecret(env)), mode: paymentMode(env), project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
+    return json({ keysBound: Boolean(paymentSecret(env)), mode: paymentMode(env), project: env.SHIPSITE_PROJECT_ID ?? null, products: ["pro_monthly", "pro_yearly", "pro_lifeline"].map((p) => priceIdFor(env, p)).filter(Boolean) });
   }
   if (path === "/api/pay/checkout") {
     return createCheckoutSession(request, env, url);
@@ -431,16 +431,31 @@ function priceIdFor(env, plan) {
 // Exported for a local offline harness (injected fetchImpl, no network).
 export async function createCheckoutSession(request, env, url = new URL(request.url), deps = {}) {
   const fetchImpl = deps.fetchImpl ?? fetch;
+  // A visitor who opens the checkout link by clicking gets a page (a redirect
+  // back into the site), never raw JSON; the page's own fetches keep JSON.
+  const accept = request.headers.get("Accept") ?? "";
+  const nav = request.headers.get("sec-fetch-mode") === "navigate" || (accept.includes("text/html") && !request.headers.get("Content-Type")?.includes("application/json"));
   const secret = paymentSecret(env);
-  if (!salesOpen(env) || !secret) return json({ error: "payment_not_connected" }, 503);
+  if (!salesOpen(env) || !secret) {
+    return nav
+      ? Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302)
+      : json({ error: "payment_not_connected" }, 503);
+  }
   const session = await currentSession(request, env);
-  if (!session) return json({ error: "sign_in_required" }, 409);
+  if (!session) {
+    return nav
+      ? Response.redirect(`${url.origin}/?sign_in=required`, 302)
+      : json({ error: "sign_in_required" }, 409);
+  }
 
   let body = {};
   if (request.method === "POST") {
     try { body = await request.clone().json(); } catch { body = {}; }
   }
-  const plan = String(url.searchParams.get("plan") ?? body.plan ?? body.tier ?? "");
+  // The pricing page links plan=pro | pro-annual | pro-lifetime; the backend
+  // tiers are pro_monthly | pro_yearly | pro_lifeline. Accept both spellings.
+  const rawPlan = String(url.searchParams.get("plan") ?? body.plan ?? body.tier ?? "");
+  const plan = rawPlan === "pro" ? "pro_monthly" : rawPlan === "pro-annual" ? "pro_yearly" : rawPlan === "pro-lifetime" ? "pro_lifeline" : rawPlan;
   if (!TIERS[plan] || plan === "free") return json({ error: "unknown_plan" }, 400);
   const periodParam = url.searchParams.get("period") ?? url.searchParams.get("interval") ?? body.period ?? body.interval ?? "";
   if (periodParam && !PLAN_INTERVALS[plan].includes(String(periodParam).toLowerCase())) {
