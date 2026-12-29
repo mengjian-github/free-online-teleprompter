@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Header, Brand, Footer } from "@/components/Layout";
+import NavNotice from "@/components/site/NavNotice";
 import siteConfig from "@/lib/site-config.json";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
@@ -50,6 +51,7 @@ export function SiteHeader({ config = siteConfig, currentPath, language = "en" }
         {t.skipToContent}
       </a>
       <Header brand={brand} links={links} menuLabel={t.menuOpen} />
+      <NavNotice />
     </>
   );
 }

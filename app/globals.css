@@ -114,6 +114,21 @@ button {
 }
 
 /* ---------- header ---------- */
+.ss-nav-notice {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 12px var(--page-pad);
+  background: var(--stage-deep, #fff);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.ss-nav-notice p {
+  margin: 0;
+  max-width: 80ch;
+}
+.ss-nav-notice a {
+  color: var(--accent-strong);
+}
 body .ss-header {
   background: var(--stage-deep);
   color: var(--text);
@@ -139,7 +154,9 @@ body .ss-header {
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .ss-brand:hover {
