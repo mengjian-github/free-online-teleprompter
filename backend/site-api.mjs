@@ -384,7 +384,15 @@ async function payRoutes(request, env, url) {
   }
   if (path === "/api/pay/portal") {
     const session = await currentSession(request, env);
-    if (!session) return json({ error: "sign_in_required" }, 409);
+    if (!session) {
+      if (!wantsJson(request)) {
+        const target = new URL("/", url.origin);
+        target.searchParams.set("sign_in", "required");
+        target.searchParams.set("next", "/api/pay/portal");
+        return new Response(null, { status: 302, headers: { Location: target.pathname + "?" + target.searchParams.toString() } });
+      }
+      return json({ error: "sign_in_required" }, 401);
+    }
     return json({ error: "portal_unavailable" }, 503);
   }
   return null;
