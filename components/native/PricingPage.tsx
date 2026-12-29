@@ -89,11 +89,9 @@ const LIFETIME: Tier = {
 function PlanCard({
   tier,
   label,
-  checkoutLabel,
 }: {
   tier: Tier;
   label: (key: keyof UiStrings) => string;
-  checkoutLabel: string;
 }) {
   const cta = label(tier.cta as keyof UiStrings);
   return (
@@ -113,18 +111,17 @@ function PlanCard({
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>
-      {tier.checkout ? (
-        <p className="pg-plan__soon">Coming soon</p>
-      ) : (
-        <a className="ss-btn ss-btn-primary pg-plan__cta" href={tier.href}>
-          {cta}
-        </a>
-      )}
+      <a
+        className="ss-btn ss-btn-primary pg-plan__cta"
+        href={tier.href}
+        {...(tier.checkout ? { "data-shipsite-checkout": true, "data-product": tier.id } : {})}
+      >
+        {cta}
+      </a>
       <p className="pg-plan__terms">{tier.terms}</p>
       {tier.recommended ? (
         <p className="pg-plan__rec">{label("pricingRecommended")}</p>
       ) : null}
-      <span className="sr-only">{checkoutLabel}</span>
     </article>
   );
 }
@@ -150,7 +147,7 @@ export default function PricingPage() {
           <div className="ss-container">
             <div className="pg-plans__grid">
               {plans.map((tier) => (
-                <PlanCard key={tier.id} tier={tier} label={label} checkoutLabel="" />
+                <PlanCard key={tier.id} tier={tier} label={label} />
               ))}
             </div>
           </div>

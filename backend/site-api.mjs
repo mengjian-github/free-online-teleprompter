@@ -349,7 +349,10 @@ async function payRoutes(request, env, url) {
     });
   }
   if (path === "/api/pay/status" && request.method === "GET") {
-    return json({ keysBound: Boolean(paymentSecret(env)), mode: paymentMode(env), project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
+    const products = ["pro_monthly", "pro_yearly", "pro_lifeline"]
+      .map((tier) => ({ tier, price_id: priceIdFor(env, tier) ?? null }))
+      .filter((p) => p.price_id);
+    return json({ keysBound: Boolean(paymentSecret(env)), mode: paymentMode(env), project: env.SHIPSITE_PROJECT_ID ?? null, products });
   }
   if (path === "/api/pay/checkout") {
     return createCheckoutSession(request, env, url);
@@ -493,6 +496,19 @@ export async function createCheckoutSession(request, env, url = new URL(request.
     "payment_intent_data[metadata][shipsite_tier_id]": plan,
   });
   if (mode === "subscription") {
+    // The 7-day trial is a first-time-customer offer (pricing.md): skip it when
+    // this buyer already has a settled order on record.
+    let firstTime = true;
+    try {
+      const prior = await env.DB.prepare(
+        "SELECT id FROM orders WHERE (email = ? OR user_sub = ?) AND status IN ('paid', 'active') LIMIT 1",
+      ).bind(session.email ?? "", session.userSub ?? "").first();
+      firstTime = !prior;
+    } catch { /* orders table not readable yet: treat as first purchase */ }
+    // Only the Pro monthly plan carries the 7-day trial (pricing.md); the
+    // yearly intro is its discounted annual price itself. First-time customers
+    // only (skip when this buyer already has a settled order on record).
+    if (plan === "pro_monthly" && firstTime && TRIAL_DAYS > 0) params.set("subscription_data[trial_period_days]", String(TRIAL_DAYS));
     params.set("subscription_data[metadata][plan]", plan);
     params.set("subscription_data[metadata][shipsite_project_id]", projectId);
     params.set("subscription_data[metadata][order_id]", orderId);

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Header, Brand, Footer } from "@/components/Layout";
 import NavNotice from "@/components/site/NavNotice";
+import { AccountArea } from "@/components/AccountArea";
 import siteConfig from "@/lib/site-config.json";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
@@ -50,7 +51,7 @@ export function SiteHeader({ config = siteConfig, currentPath, language = "en" }
       <a className="ss-skip" href="#main">
         {t.skipToContent}
       </a>
-      <Header brand={brand} links={links} menuLabel={t.menuOpen} />
+      <Header brand={brand} links={links} menuLabel={t.menuOpen} actions={<AccountArea />} />
       <NavNotice />
     </>
   );
