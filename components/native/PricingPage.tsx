@@ -153,6 +153,14 @@ export default function PricingPage() {
           </div>
         </section>
 
+        <p className="pg-plans__manage">
+          Already on Pro?{" "}
+          <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+            Manage or cancel your subscription
+          </a>{" "}
+          — sign in with the account you bought it on, and the billing portal opens.
+        </p>
+
         <PlanExample />
 
         <section className="ss-section" id="compare-plans">

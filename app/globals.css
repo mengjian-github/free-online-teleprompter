@@ -827,6 +827,20 @@ body .ss-secondary {
 }
 
 /* ---------- shared rhythm: list spacing, worked example, code-drawn figures ---------- */
+.pg-plans__manage {
+  max-width: 80ch;
+  margin: 16px 0 0;
+  color: var(--ink-muted);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li, figcaption, dd {
+  text-wrap: pretty;
+}
+
 ul.pg-doc__list > li + li,
 ol.pg-doc__list > li + li,
 ul.pg-plan__bullets > li + li {
@@ -917,6 +931,7 @@ ul.pg-plan__bullets li {
 #prompter-start { scroll-margin-top: 84px; }
 
 .tp-result { display: grid; min-width: 0; gap: 18px; align-content: start; }
+.tp-record .ss-cluster .ss-secondary { min-width: 176px; justify-content: center; }
 #tool .tp-stage {
   display: grid; align-items: center; position: relative;
   height: clamp(205px, 33vh, 346px); min-height: 0; max-height: none;

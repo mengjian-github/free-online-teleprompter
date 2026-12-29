@@ -19,11 +19,24 @@
     {
       "id": "start-reading",
       "title": "Start reading now: paste your script on the YouTube preset",
-      "body": "This YouTube teleprompter opens ready to read. Paste or type your script into the box, leave the pace at the 150 wpm preset (or set your own from 60 to 300), and press Start reading. The stage scrolls your lines through the focus band at exactly that pace, lighting the word you should be saying right now, so a teleprompter for recording videos needs no second screen, no app and no account. Pause with the same button or the Space bar, resume where you stopped, and drag the Position slider back to any line you fluffed. Mirror mode and the countdown sit behind More options, so the first screen stays just the script, the pace and the start button. The whole YouTube teleprompter runs in the page you already have open: nothing to install, nothing to sign up for, and the Free Online Teleprompter stage is the same one the worked example below loads into, so what you measure there is what you record here.",
+      "body": "This YouTube teleprompter opens ready to read. Paste or type your script into the box, leave the pace at the 150 wpm preset (or set your own from 60 to 300), and press Start reading. The stage scrolls your lines through the focus band at exactly that pace, lighting the word you should be saying right now.",
+      "table": {
+        "caption": "The controls while your script is rolling",
+        "head": ["Control", "What it does"],
+        "rows": [
+          ["Space", "Pause the read; press again to resume on the same word"],
+          ["\u2190 / \u2192 arrow keys", "Step the position back or forward a line"],
+          ["Position slider", "Drag to seek to any line, then read from there"],
+          ["Mirror", "Flip the text for a beam-splitter rig (in More options)"]
+        ]
+      },
       "items": [
         "Paste a script — the word count and read time appear as you type",
         "150 wpm preset: a natural YouTube delivery pace",
         "Pause, resume and seek with Space and the arrow keys",
+        { "title": "No second screen, no app", "body": "The whole teleprompter runs in the page you already have open — nothing to install, nothing to sign up for, and the Free Online Teleprompter stage is the same one the worked example below loads into, so what you measure there is what you record here." },
+        { "title": "Every control sits on the stage", "body": "Pause with the same button or the Space bar, resume where you stopped, and drag the Position slider back to any line you fluffed." },
+        { "title": "The first screen stays simple", "body": "Mirror mode and the countdown sit behind More options, so what opens is just the script, the pace and the start button." },
         "Your script never leaves this browser — there is no upload step at all"
       ]
     },
@@ -68,12 +81,12 @@
     {
       "id": "segments-resume",
       "title": "Recording in segments and finding your resume point",
-      "body": "Few YouTube videos survive as a single take, so plan the recording in segments from the start. Read a paragraph, pause the stage, take a breath, and resume — or stop the local recording between paragraphs and let the paragraph pauses become your edit points, as described in the pacing section above. The Position slider is the resume tool: drag it back to the start of the paragraph you fluffed, press the button to read again from there, and the elapsed clock follows you, so the clock always shows where you are inside the whole script rather than since the last resume. If you lose your place between takes, the stage keeps the focus band on the word the clock says is current, and Stop resets everything to the top. Editors who work this way name their takes by segment number, and this script teleprompter for youtube videos makes that mapping easy because each segment starts on a paragraph break you chose in the pacing section \u2014 the same breaks become both your resume points and your clip boundaries.",
+      "body": "Few YouTube videos survive as a single take, so plan the recording in segments from the start. Read a paragraph, pause the stage, take a breath, and resume — or stop the local recording between paragraphs and let the paragraph pauses become your edit points, as described in the pacing section above.",
       "items": [
-        "Pause and resume keep the elapsed position — you rejoin mid-script exactly",
-        "Drag the Position slider to the start of the segment you want to redo",
-        "Paragraph pauses in the script become natural cut points in the edit",
-        "Stop resets the stage to 0:00 for a fresh full read"
+        { "title": "Pause and resume keep the elapsed position", "body": "You rejoin mid-script exactly where the clock says you are — inside the whole script, not since the last resume." },
+        { "title": "The Position slider is the resume tool", "body": "Drag it back to the start of the segment you want to redo and read again from there." },
+        { "title": "If you lose your place between takes", "body": "The stage keeps the focus band on the word the clock says is current, and Stop resets everything to 0:00 for a fresh full read." },
+        { "title": "Name your takes by segment number", "body": "This script teleprompter for YouTube videos makes that mapping easy: each segment starts on a paragraph break you chose in the pacing section, so the same breaks become both your resume points and your clip boundaries." }
       ]
     }
   ],
