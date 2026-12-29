@@ -16,6 +16,7 @@ type Tier = {
   bullets: string[];
   cta: string;
   href: string;
+  product?: string;
   checkout?: boolean;
   recommended?: boolean;
 };
@@ -49,6 +50,7 @@ const MONTHLY: Tier = {
   ],
   cta: "pricingProCta",
   href: "/api/pay/checkout?plan=pro",
+  product: "pro",
   checkout: true,
   recommended: true,
 };
@@ -66,6 +68,7 @@ const ANNUAL: Tier = {
   ],
   cta: "pricingProCta",
   href: "/api/pay/checkout?plan=pro-annual",
+  product: "pro-annual",
   checkout: true,
   recommended: true,
 };
@@ -83,6 +86,7 @@ const LIFETIME: Tier = {
   ],
   cta: "pricingLifetimeCta",
   href: "/api/pay/checkout?plan=pro-lifetime",
+  product: "pro-lifetime",
   checkout: true,
 };
 
@@ -113,8 +117,15 @@ function PlanCard({
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>
-      {tier.checkout ? (
-        <p className="pg-plan__soon">Coming soon</p>
+      {tier.checkout && tier.product ? (
+        <a
+          className="ss-btn ss-btn-primary pg-plan__cta"
+          href={tier.href}
+          data-shipsite-checkout
+          data-product={tier.product}
+        >
+          {cta}
+        </a>
       ) : (
         <a className="ss-btn ss-btn-primary pg-plan__cta" href={tier.href}>
           {cta}

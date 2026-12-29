@@ -349,7 +349,13 @@ async function payRoutes(request, env, url) {
     });
   }
   if (path === "/api/pay/status" && request.method === "GET") {
-    return json({ keysBound: Boolean(paymentSecret(env)), mode: paymentMode(env), project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
+    // "products": the Stripe price ids checkout charges with, per tier, in the
+    // environment this Worker runs in (empty until the price ids are bound).
+    const products = Object.keys(TIERS)
+      .filter((tier) => tier !== "free")
+      .map((tier) => ({ tier, price_id: priceIdFor(env, tier) ?? null }))
+      .filter((entry) => entry.price_id);
+    return json({ keysBound: Boolean(paymentSecret(env)), mode: paymentMode(env), project: env.SHIPSITE_PROJECT_ID ?? null, products });
   }
   if (path === "/api/pay/checkout") {
     return createCheckoutSession(request, env, url);
@@ -440,7 +446,12 @@ export async function createCheckoutSession(request, env, url = new URL(request.
   if (request.method === "POST") {
     try { body = await request.clone().json(); } catch { body = {}; }
   }
-  const plan = String(url.searchParams.get("plan") ?? body.plan ?? body.tier ?? "");
+  // The pricing page and the Stripe products use the pricing contract's public
+  // tier ids (pro, pro-annual, pro-lifetime); the keys here stay internal.
+  const PLAN_ALIAS = { pro: "pro_monthly", "pro-annual": "pro_yearly", "pro-lifetime": "pro_lifeline" };
+  const PUBLIC_TIER = { pro_monthly: "pro", pro_yearly: "pro-annual", pro_lifeline: "pro-lifetime" };
+  const rawPlan = String(url.searchParams.get("plan") ?? body.plan ?? body.tier ?? "");
+  const plan = PLAN_ALIAS[rawPlan] ?? rawPlan;
   if (!TIERS[plan] || plan === "free") return json({ error: "unknown_plan" }, 400);
   const periodParam = url.searchParams.get("period") ?? url.searchParams.get("interval") ?? body.period ?? body.interval ?? "";
   if (periodParam && !PLAN_INTERVALS[plan].includes(String(periodParam).toLowerCase())) {
@@ -470,13 +481,21 @@ export async function createCheckoutSession(request, env, url = new URL(request.
     "metadata[plan]": plan,
     "metadata[shipsite_project_id]": projectId,
     "metadata[order_id]": orderId,
-    "metadata[shipsite_tier_id]": plan,
+    "metadata[shipsite_tier_id]": PUBLIC_TIER[plan],
     "payment_intent_data[metadata][plan]": plan,
     "payment_intent_data[metadata][shipsite_project_id]": projectId,
     "payment_intent_data[metadata][order_id]": orderId,
     "payment_intent_data[metadata][shipsite_tier_id]": plan,
   });
   if (mode === "subscription") {
+    // The pricing page's intro offer: the 7-day free trial on Pro monthly,
+    // first-time customers only (a buyer who has paid before starts at $10).
+    if (plan === "pro_monthly") {
+      const prior = await env.DB.prepare(
+        "SELECT id FROM orders WHERE status = 'paid' AND (user_id = ? OR email = ? OR user_sub = ?) LIMIT 1",
+      ).bind(session.userSub || session.email, session.email, session.userSub).first();
+      if (!prior) params.set("subscription_data[trial_period_days]", String(TRIAL_DAYS));
+    }
     params.set("subscription_data[metadata][plan]", plan);
     params.set("subscription_data[metadata][shipsite_project_id]", projectId);
     params.set("subscription_data[metadata][order_id]", orderId);
