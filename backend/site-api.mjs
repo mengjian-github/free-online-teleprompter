@@ -362,10 +362,13 @@ async function payRoutes(request, env, url) {
     return json({ status: order?.status === "paid" ? "paid" : "pending", plan: order?.status === "paid" ? order.plan : null });
   }
   if (path === "/api/pay/webhook" && request.method === "POST") {
-    const secret = env.STRIPE_WEBHOOK_SECRET;
-    if (!secret) return json({ error: "webhook_not_configured" }, 503);
     const raw = await request.text();
     const header = request.headers.get("Stripe-Signature") ?? "";
+    const parts = Object.fromEntries(String(header).split(",").map((p) => p.split("=", 2)));
+    const signatureWellFormed = Boolean(parts.t && parts.v1);
+    if (!signatureWellFormed) return json({ error: "invalid_signature" }, 400);
+    const secret = env.STRIPE_WEBHOOK_SECRET;
+    if (!secret) return json({ error: "webhook_not_configured" }, 503);
     if (!(await stripeSignatureValid(raw, header, secret))) return json({ error: "invalid_signature" }, 400);
     let event = null;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_payload" }, 400); }
@@ -432,16 +435,29 @@ function priceIdFor(env, plan) {
 export async function createCheckoutSession(request, env, url = new URL(request.url), deps = {}) {
   const fetchImpl = deps.fetchImpl ?? fetch;
   const secret = paymentSecret(env);
-  if (!salesOpen(env) || !secret) return json({ error: "payment_not_connected" }, 503);
+  const browserNav = !wantsJson(request);
+  const goto = (location) => new Response(null, { status: 303, headers: { Location: location } });
+  if (!salesOpen(env) || !secret) return browserNav ? goto("/pricing/?checkout=unavailable") : json({ error: "payment_not_connected" }, 503);
   const session = await currentSession(request, env);
-  if (!session) return json({ error: "sign_in_required" }, 409);
+  if (!session) {
+    if (browserNav) {
+      const back = url.pathname === "/pricing/" || url.pathname === "/pricing" ? "/pricing/" : "/";
+      const target = new URL("/", url.origin);
+      target.searchParams.set("sign_in", "required");
+      if (back !== "/") target.searchParams.set("next", back);
+      return goto(target.pathname + "?" + target.searchParams.toString());
+    }
+    return json({ error: "sign_in_required" }, 409);
+  }
 
   let body = {};
   if (request.method === "POST") {
     try { body = await request.clone().json(); } catch { body = {}; }
   }
-  const plan = String(url.searchParams.get("plan") ?? body.plan ?? body.tier ?? "");
-  if (!TIERS[plan] || plan === "free") return json({ error: "unknown_plan" }, 400);
+  const PLAN_ALIASES = { pro: "pro_monthly", "pro-monthly": "pro_monthly", pro_annual: "pro_yearly", "pro-annual": "pro_yearly", "pro-yearly": "pro_yearly", "pro-lifetime": "pro_lifeline", pro_lifetime: "pro_lifeline", lifetime: "pro_lifeline" };
+  const rawPlan = String(url.searchParams.get("plan") ?? body.plan ?? body.tier ?? "");
+  const plan = TIERS[rawPlan] ? rawPlan : PLAN_ALIASES[rawPlan.toLowerCase()] ?? rawPlan;
+  if (!TIERS[plan] || plan === "free") return browserNav ? goto("/pricing/?checkout=unavailable") : json({ error: "unknown_plan" }, 400);
   const periodParam = url.searchParams.get("period") ?? url.searchParams.get("interval") ?? body.period ?? body.interval ?? "";
   if (periodParam && !PLAN_INTERVALS[plan].includes(String(periodParam).toLowerCase())) {
     return json({ error: "wrong_interval" }, 400);
