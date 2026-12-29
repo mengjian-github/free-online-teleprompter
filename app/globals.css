@@ -808,3 +808,56 @@ body .ss-secondary {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- shared rhythm: list spacing, worked example, code-drawn figures ---------- */
+ul.pg-doc__list > li + li,
+ol.pg-doc__list > li + li,
+ul.pg-plan__bullets > li + li {
+  margin-top: 0.5em;
+}
+
+ul.pg-doc__list li,
+ol.pg-doc__list li,
+ul.pg-plan__bullets li {
+  text-wrap: pretty;
+}
+
+.ss-worked-example textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.ss-pace-figure {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  max-width: 60ch;
+}
+
+.ss-pace-row {
+  display: grid;
+  grid-template-columns: 9ch 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.ss-pace-label {
+  font-size: 0.85em;
+  color: var(--text-muted, inherit);
+}
+
+.ss-pace-bar {
+  display: block;
+  min-height: 14px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75em;
+  line-height: 14px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
