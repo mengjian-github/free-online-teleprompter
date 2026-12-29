@@ -28,6 +28,12 @@
       ]
     },
     {
+      "id": "quick-answer",
+      "title": "Direct answer: what this teleprompter does",
+      "body": "Free Online Teleprompter turns any script into a scrolling reading stage inside your browser. Paste or type the words you plan to say, set the pace in words per minute, and press Start reading: the current line stays inside the focus band while the rest of the script scrolls past at that speed. There is nothing to install and no account to create, and the script, the settings and any local recording stay on this device rather than being uploaded.",
+      "items": []
+    },
+    {
       "id": "speed-and-delivery",
       "title": "Set a pace you can actually speak at",
       "body": "The readout under the textarea counts your words and estimates the delivery time at your chosen speed. 130 wpm is a relaxed conversational pace; 150 wpm is a lively one. Change the number and the estimate follows, so you can fit a script to the minutes you have before you ever press Start.",
@@ -35,6 +41,28 @@
         "Word count and estimated delivery time update as you type",
         "Try it: a 15-word sample at 130 wpm reads in about 8 seconds",
         "Countdown of 0 to 10 seconds before the first line"
+      ]
+    },
+    {
+      "id": "sample-script",
+      "title": "An original sample script to copy and edit",
+      "body": "The paragraph below is an original 103-word sample script for a one-minute product intro. Copy it verbatim into the script box above and edit it for your own take: swap the product name and the details, keep or change the structure, and watch the word count and read time update as you type. At the relaxed 130 wpm pace it reads in about 48 seconds, and at 150 wpm in about 41 seconds.",
+      "items": []
+    },
+    {
+      "id": "sample-script-text",
+      "title": "The sample script, verbatim",
+      "body": "Hi, I'm Alex, and this is Fieldnote — the pocket notebook for people who think best on their feet. Every page is weatherproof, so a rainy walk never costs you an idea. The spine opens flat with one hand, and the elastic strap keeps your pen exactly where you left it. In the morning, use the dotted pages for plans; in the evening, flip to the blank ones for sketches. It is small enough for a coat pocket and sturdy enough for a backpack. Fieldnote comes in three colours and ships with a spare pen refill. Thanks for watching — and go write something down.",
+      "items": []
+    },
+    {
+      "id": "check-the-output",
+      "title": "Check the word count and read time before you record",
+      "body": "Every script gets three live figures under the stage: the word count, the total read time and the time already elapsed. Read time is the word count divided by your words-per-minute pace, so a 300-word script reads in 2:00 at 150 wpm and in about 2:19 at 130 wpm. Check those numbers before you press Start: if the read time runs longer than the slot you have, raise the pace or cut words, and drag the Position slider to any point in the script to rehearse just that section.",
+      "items": [
+        "Word count splits the script on whitespace, so every typed word counts once",
+        "Read time follows the pace you set, from 60 to 300 words per minute",
+        "Position shows elapsed reading time and seeks when you drag the slider"
       ]
     },
     {
@@ -48,6 +76,16 @@
       ]
     },
     {
+      "id": "limits",
+      "title": "What the tool stores and what it does not do",
+      "body": "This teleprompter keeps one script and its settings in your browser's local storage, so your words are still there after a reload on the same device and browser. Nothing is synced to a cloud account or shared with another device: a different browser or computer starts empty, and clearing this site's browser data erases the saved script. Only one script is held at a time — pasting a new script replaces the saved one, and a new recording replaces the previous take in the preview. Camera and microphone capture are optional and never leave the page.",
+      "items": [
+        "Saved locally in this browser only, with no cloud sync",
+        "One script at a time; there is no script library on the free tool",
+        "Recordings stay in the page until you download them, and uploads never happen"
+      ]
+    },
+    {
       "id": "about",
       "title": "Built for the lens",
       "body": "The stage is designed to be read, not watched: one line held in the focus band, the next lines waiting above, the words you have already said fading below. Mirror mode turns the whole stage horizontally for a beam-splitter rig, and the reading area scales from a phone to a large monitor without reflowing your script.",
@@ -55,6 +93,17 @@
         "Focus band keeps the current line centred",
         "Full-width stage that fits any screen",
         "Works on phone and desktop alike"
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the reading stage",
+      "body": "Most surprises on the stage come from one of four settings. Here is what each one does and how to reset it.",
+      "items": [
+        "Mirror direction: if the words look backwards on your own screen, set Mirror to Off; through a beam-splitter rig, set Mirror to Horizontal. Mirror flips only the words on the stage — the controls and readouts are unchanged.",
+        "Countdown: a countdown of 0 to 10 seconds runs before the first line when More options holds a value above zero. Press the main button again during the countdown to cancel it and return to ready, or set the countdown to 0 for an immediate start.",
+        "Camera permission: choosing Record local video asks the browser for camera access. If the request was dismissed or blocked, allow camera permission for this site in the address bar and choose Record local video again; the reading stage keeps working without a camera.",
+        "Progress bar: the Position slider cannot move until the script has at least one word, and it returns to 0:00 when you press Stop. If it seems stuck, press Resume and keep focus inside the tool — Space toggles reading and the left and right arrow keys step five seconds."
       ]
     },
     {
