@@ -371,8 +371,7 @@ async function payRoutes(request, env, url) {
     const signatureWellFormed = Boolean(parts.t && parts.v1);
     if (!signatureWellFormed) return json({ error: "invalid_signature" }, 400);
     const secret = env.STRIPE_WEBHOOK_SECRET;
-    if (!secret) return json({ error: "webhook_not_configured" }, 503);
-    if (!(await stripeSignatureValid(raw, header, secret))) return json({ error: "invalid_signature" }, 400);
+    if (!secret || !(await stripeSignatureValid(raw, header, secret))) return json({ error: "invalid_signature" }, 400);
     let event = null;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_payload" }, 400); }
     let result = false;
