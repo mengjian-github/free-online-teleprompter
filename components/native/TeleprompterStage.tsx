@@ -87,6 +87,23 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
     track("task_complete", { tool: "teleprompter-stage", outcome });
   }, []);
 
+  /* The worked example further down the page loads itself into the tool. */
+  useEffect(() => {
+    const load = (event: Event) => {
+      const detail = (event as CustomEvent<{ script?: string; wpm?: number }>).detail;
+      if (!detail) return;
+      if (typeof detail.script === "string") setScript(detail.script);
+      if (typeof detail.wpm === "number") {
+        setWpm(Math.max(WPM_MIN, Math.min(WPM_MAX, Math.round(detail.wpm))));
+      }
+      setStatus("empty");
+      setElapsed(0);
+      setStageError(null);
+    };
+    window.addEventListener("fotp:load-example", load);
+    return () => window.removeEventListener("fotp:load-example", load);
+  }, []);
+
   const stageRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const camVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -550,23 +567,23 @@ export default function TeleprompterStage({ t, language, title, intro }: Telepro
                   }}
                 />
               </Field>
-              <Field label={t.toolMirrorLabel} htmlFor="prompter-mirror" value={mirror ? t.toolMirrorOn : t.toolMirrorOff}>
-                <select
-                  id="prompter-mirror"
-                  data-tool-input="mirror"
-                  name="mirror"
-                  value={mirror ? "horizontal" : "off"}
-                  onChange={(event) => setMirror(event.target.value === "horizontal")}
-                >
-                  <option value="off">{t.toolMirrorOff}</option>
-                  <option value="horizontal">{t.toolMirrorOn}</option>
-                </select>
-              </Field>
             </Fields>
 
             <details className="ss-tool-more">
               <summary>{t.toolMoreLabel}</summary>
               <Fields data-columns="2">
+                <Field label={t.toolMirrorLabel} htmlFor="prompter-mirror" value={mirror ? t.toolMirrorOn : t.toolMirrorOff}>
+                  <select
+                    id="prompter-mirror"
+                    data-tool-input="mirror"
+                    name="mirror"
+                    value={mirror ? "horizontal" : "off"}
+                    onChange={(event) => setMirror(event.target.value === "horizontal")}
+                  >
+                    <option value="off">{t.toolMirrorOff}</option>
+                    <option value="horizontal">{t.toolMirrorOn}</option>
+                  </select>
+                </Field>
                 <Field
                   label={t.toolCountdownLabel}
                   htmlFor="prompter-countdown"

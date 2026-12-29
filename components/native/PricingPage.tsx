@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Faq, Section } from "@/components/Layout";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import copy from "@/content/pricing.json";
-import WorkedExample from "@/components/site/WorkedExample";
+import PlanExample from "@/components/site/PlanExample";
 
 type Tier = {
   id: string;
@@ -156,7 +156,7 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <WorkedExample />
+        <PlanExample />
 
         <section className="ss-section" id="compare-plans">
           <div className="ss-container">

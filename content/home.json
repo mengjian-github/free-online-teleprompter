@@ -5,7 +5,7 @@
     "h1": "Free Online Teleprompter",
     "description": "Paste your script and read at your own pace. No sign-up, no watermark, no upload — your words stay in this browser.",
     "eyebrow": "",
-    "heroText": "",
+    "heroText": "A teleprompter for YouTube: paste a script, keep the 150 wpm preset, press Start. Nothing uploads.",
     "ctas": []
   },
   "design": {
@@ -17,126 +17,95 @@
   },
   "sections": [
     {
-      "id": "short-answer",
-      "title": "How the reading stage works",
-      "body": "Type or paste your script, set the speed you want to speak at, and press Start reading. The stage scrolls your lines through the warm focus band at that pace — pause, resume and scrub through the slider or the keyboard at any time. Mirror mode flips the text for reading through glass, and the countdown gives you three seconds before the first line.",
+      "id": "start-reading",
+      "title": "Start reading now: paste your script on the YouTube preset",
+      "body": "This YouTube teleprompter opens ready to read. Paste or type your script into the box, leave the pace at the 150 wpm preset (or set your own from 60 to 300), and press Start reading. The stage scrolls your lines through the focus band at exactly that pace, lighting the word you should be saying right now, so a teleprompter for recording videos needs no second screen, no app and no account. Pause with the same button or the Space bar, resume where you stopped, and drag the Position slider back to any line you fluffed. Mirror mode and the countdown sit behind More options, so the first screen stays just the script, the pace and the start button. The whole YouTube teleprompter runs in the page you already have open: nothing to install, nothing to sign up for, and the Free Online Teleprompter stage is the same one the worked example below loads into, so what you measure there is what you record here.",
       "items": [
-        "Speed in words per minute, with the live read time beside it",
-        "Pause, resume and seek with Space and arrow keys",
-        "Mirror for teleprompter glass, camera off by default",
-        "Script text never leaves this browser"
+        "Paste a script — the word count and read time appear as you type",
+        "150 wpm preset: a natural YouTube delivery pace",
+        "Pause, resume and seek with Space and the arrow keys",
+        "Your script never leaves this browser — there is no upload step at all"
       ]
     },
     {
-      "id": "quick-answer",
-      "title": "Direct answer: what this teleprompter does",
-      "body": "Free Online Teleprompter turns any script into a scrolling reading stage inside your browser. Paste or type the words you plan to say, set the pace in words per minute, and press Start reading: the current line stays inside the focus band while the rest of the script scrolls past at that speed. There is nothing to install and no account to create, and the script, the settings and any local recording stay on this device rather than being uploaded.",
-      "items": []
+      "id": "worked-example",
+      "title": "A 75-word YouTube intro: 150 wpm, measured at 30 seconds",
+      "body": "Edit the example below, load it straight into the teleprompter above, and check the timing the tool itself reports."
     },
     {
-      "id": "speed-and-delivery",
-      "title": "Set a pace you can actually speak at",
-      "body": "The readout under the textarea counts your words and estimates the delivery time at your chosen speed. 130 wpm is a relaxed conversational pace; 150 wpm is a lively one. Change the number and the estimate follows, so you can fit a script to the minutes you have before you ever press Start.",
+      "id": "pacing-edit-points",
+      "title": "Pacing and edit points: write your script so it cuts cleanly",
+      "body": "The pace you set is a script teleprompter for YouTube videos decision, not just a comfort setting. 130 wpm sounds relaxed and thoughtful — good for tutorials and explainers. 150 wpm is the standard lively YouTube delivery, and it is what the preset opens at. 170 wpm and above reads as energetic and urgent, which suits shorts and fast product roundups, but fluffs become more likely and cuts become mandatory. Whatever pace you choose, the readout under the stage turns it into a duration before you record: the word count divided by your wpm, rounded up to the next second.",
+      "items": [],
+      "table": {
+        "caption": "Checked against the tool's own readout: read time = words ÷ wpm, rounded up to the second",
+        "head": ["Words in the script", "At 130 wpm", "At 150 wpm", "At 170 wpm"],
+        "rows": [
+          ["75 (a YouTube intro)", "0:35", "0:30", "0:27"],
+          ["300 (a short tutorial)", "2:19", "2:00", "1:47"],
+          ["900 (a 6-minute essay)", "6:56", "6:00", "5:18"],
+          ["1,500 (a deep dive)", "11:33", "10:00", "8:49"]
+        ]
+      },
+      "after": "Structure the script for the edit, not just for the read. Write one idea per paragraph, and end each paragraph with a sentence that can survive a cut — a summary line rather than a trailing and. Leave a beat of silence at every paragraph boundary: when you cut segments together, those beats are where the splice lands, and a pause in the audio hides it. If a sentence needs a breath mark, put a period there instead; the stage scrolls on punctuation-free, so the punctuation is the only pause you get. And keep numbers written the way you say them: 1996 reads more smoothly than nineteen ninety-six typed as digits, because the stage lights one word at a time."
+    },
+    {
+      "id": "camera-mirror-countdown",
+      "title": "Camera framing, mirror mode and the countdown",
+      "body": "The camera stays off until you ask for it. Open More options, choose Record local video, and the browser asks for permission before anything opens; the feed appears beside the script on the stage and is captured locally, so a recording made with this teleprompter for YouTube never leaves the device and the script itself is never drawn into the frame. Frame yourself with headroom for a title bar and keep your eyes near the lens: on a laptop, the camera sits centred above the stage, so reading the focus band already looks close to eye contact. Light your face from the front, ideally from a window or a lamp behind the camera, so the reading text and your face fight for the same brightness instead of against each other; a dim face under a bright stage is the most common first-take mistake, and it costs nothing to fix before you press record.",
       "items": [
-        "Word count and estimated delivery time update as you type",
-        "Try it: a 15-word sample at 130 wpm reads in about 8 seconds",
-        "Countdown of 0 to 10 seconds before the first line"
-      ]
+        "Mirror mode flips the stage horizontally for a beam-splitter glass rig",
+        "A 0–10 second countdown runs before the first line, and pressing the button again cancels it",
+        "Stop releases the camera and microphone the moment you press it",
+        "Recordings stay in the page until you download them — uploads never happen"
+      ],
+      "image": {
+        "src": "/images/cue-band-field.png",
+        "alt": "A warm amber band of light crossing a dark frame, marking where the reading line sits on the teleprompter stage",
+        "caption": "The focus band your eyes rest on: one line lit, the rest of the script waiting above and fading below."
+      }
     },
     {
-      "id": "sample-script",
-      "title": "An original sample script to copy and edit",
-      "body": "The paragraph below is an original 103-word sample script for a one-minute product intro. Copy it verbatim into the script box above and edit it for your own take: swap the product name and the details, keep or change the structure, and watch the word count and read time update as you type. At the relaxed 130 wpm pace it reads in about 48 seconds, and at 150 wpm in about 41 seconds.",
-      "items": []
-    },
-    {
-      "id": "sample-script-text",
-      "title": "The sample script, verbatim",
-      "body": "Hi, I'm Alex, and this is Fieldnote — the pocket notebook for people who think best on their feet. Every page is weatherproof, so a rainy walk never costs you an idea. The spine opens flat with one hand, and the elastic strap keeps your pen exactly where you left it. In the morning, use the dotted pages for plans; in the evening, flip to the blank ones for sketches. It is small enough for a coat pocket and sturdy enough for a backpack. Fieldnote comes in three colours and ships with a spare pen refill. Thanks for watching — and go write something down.",
-      "items": []
-    },
-    {
-      "id": "check-the-output",
-      "title": "Check the word count and read time before you record",
-      "body": "Every script gets three live figures under the stage: the word count, the total read time and the time already elapsed. Read time is the word count divided by your words-per-minute pace, so a 300-word script reads in 2:00 at 150 wpm and in about 2:19 at 130 wpm. Check those numbers before you press Start: if the read time runs longer than the slot you have, raise the pace or cut words, and drag the Position slider to any point in the script to rehearse just that section.",
+      "id": "segments-resume",
+      "title": "Recording in segments and finding your resume point",
+      "body": "Few YouTube videos survive as a single take, so plan the recording in segments from the start. Read a paragraph, pause the stage, take a breath, and resume — or stop the local recording between paragraphs and let the paragraph pauses become your edit points, as described in the pacing section above. The Position slider is the resume tool: drag it back to the start of the paragraph you fluffed, press the button to read again from there, and the elapsed clock follows you, so the clock always shows where you are inside the whole script rather than since the last resume. If you lose your place between takes, the stage keeps the focus band on the word the clock says is current, and Stop resets everything to the top. Editors who work this way name their takes by segment number, and this script teleprompter for youtube videos makes that mapping easy because each segment starts on a paragraph break you chose in the pacing section \u2014 the same breaks become both your resume points and your clip boundaries.",
       "items": [
-        "Word count splits the script on whitespace, so every typed word counts once",
-        "Read time follows the pace you set, from 60 to 300 words per minute",
-        "Position shows elapsed reading time and seeks when you drag the slider"
+        "Pause and resume keep the elapsed position — you rejoin mid-script exactly",
+        "Drag the Position slider to the start of the segment you want to redo",
+        "Paragraph pauses in the script become natural cut points in the edit",
+        "Stop resets the stage to 0:00 for a fresh full read"
       ]
-    },
-    {
-      "id": "local-camera-recording",
-      "title": "Record without the script on camera",
-      "body": "Camera stays off until you ask for it. When you turn it on, the video is captured in this browser and shown here — your script never appears in the frame, so the take is clean. Stop ends the capture and the stream is released immediately.",
-      "items": [
-        "Camera off by default; the stream opens only after a click",
-        "Recording is local — nothing is uploaded",
-        "Stop releases the camera the moment you press it"
-      ]
-    },
-    {
-      "id": "limits",
-      "title": "What the tool stores and what it does not do",
-      "body": "This teleprompter keeps one script and its settings in your browser's local storage, so your words are still there after a reload on the same device and browser. Nothing is synced to a cloud account or shared with another device: a different browser or computer starts empty, and clearing this site's browser data erases the saved script. Only one script is held at a time — pasting a new script replaces the saved one, and a new recording replaces the previous take in the preview. Camera and microphone capture are optional and never leave the page.",
-      "items": [
-        "Saved locally in this browser only, with no cloud sync",
-        "One script at a time; there is no script library on the free tool",
-        "Recordings stay in the page until you download them, and uploads never happen"
-      ]
-    },
-    {
-      "id": "about",
-      "title": "Built for the lens",
-      "body": "The stage is designed to be read, not watched: one line held in the focus band, the next lines waiting above, the words you have already said fading below. Mirror mode turns the whole stage horizontally for a beam-splitter rig, and the reading area scales from a phone to a large monitor without reflowing your script.",
-      "items": [
-        "Focus band keeps the current line centred",
-        "Full-width stage that fits any screen",
-        "Works on phone and desktop alike"
-      ]
-    },
-    {
-      "id": "troubleshooting",
-      "title": "Troubleshooting the reading stage",
-      "body": "Most surprises on the stage come from one of four settings. Here is what each one does and how to reset it.",
-      "items": [
-        "Mirror direction: if the words look backwards on your own screen, set Mirror to Off; through a beam-splitter rig, set Mirror to Horizontal. Mirror flips only the words on the stage — the controls and readouts are unchanged.",
-        "Countdown: a countdown of 0 to 10 seconds runs before the first line when More options holds a value above zero. Press the main button again during the countdown to cancel it and return to ready, or set the countdown to 0 for an immediate start.",
-        "Camera permission: choosing Record local video asks the browser for camera access. If the request was dismissed or blocked, allow camera permission for this site in the address bar and choose Record local video again; the reading stage keeps working without a camera.",
-        "Progress bar: the Position slider cannot move until the script has at least one word, and it returns to 0:00 when you press Stop. If it seems stuck, press Resume and keep focus inside the tool — Space toggles reading and the left and right arrow keys step five seconds."
-      ]
-    },
-    {
-      "id": "keep-going",
-      "title": "Start your next take",
-      "body": "The stage is ready when you are. Paste a script and press Start reading — nothing to install, nothing to sign up for, and no watermark on anything you record.",
-      "items": []
     }
   ],
   "faq": [
     {
-      "question": "Is this teleprompter really free?",
-      "answer": "Yes. Reading, pausing, seeking, mirroring and local recording are free with no sign-up and no watermark. A paid plan adds longer sessions and priority rendering when you need them."
+      "question": "Is this teleprompter for YouTube free to use?",
+      "answer": "Yes. Reading, the 150 wpm preset, mirroring, the countdown and local recording are all free, with no sign-up and no watermark on anything you record."
     },
     {
-      "question": "Does my script get uploaded anywhere?",
-      "answer": "No. Your script, your settings and any recording stay in this browser. The site records only an anonymous summary of each job — never the text."
+      "question": "Does my script or my recording get uploaded anywhere?",
+      "answer": "No. Your script, your settings and any camera recording stay in this browser on this device. The site records only an anonymous summary that a job ran — never the text, never the video."
     },
     {
-      "question": "How fast should I set the speed?",
-      "answer": "130 words per minute is a relaxed conversational pace and 150 is a lively one. Set the number, watch the estimated read time, and adjust until the script fits the minutes you have."
+      "question": "How long should a YouTube intro be?",
+      "answer": "Most intros work between 20 and 40 seconds. That is roughly 50 to 100 words at the 150 wpm preset — the worked example above shows a 75-word intro measuring exactly 30 seconds on the tool's own readout."
     },
     {
-      "question": "Can I read through teleprompter glass?",
-      "answer": "Yes. Set Mirror to Horizontal and the whole stage flips, which is what a beam-splitter rig needs."
+      "question": "What pace should I set for a tutorial versus a short?",
+      "answer": "Tutorials read well at 130 to 150 wpm; shorts and fast listicles sit at 160 to 180 wpm. Set the number and watch the read time change before you commit to a take."
     },
     {
-      "question": "Does the camera record my script?",
-      "answer": "No. The camera stays off until you turn it on, and the script is never drawn into the video frame. The recording is local to your browser and stops the moment you press Stop."
+      "question": "Can I read through teleprompter glass with my DSLR?",
+      "answer": "Yes. Open More options and set Mirror to Horizontal — the whole stage flips left-to-right, which is what a beam-splitter rig in front of a camera lens needs."
     },
     {
-      "question": "What browsers does it work in?",
-      "answer": "Any current browser with JavaScript enabled. Camera recording needs a browser that supports the MediaDevices API, and it only opens after you click Start camera."
+      "question": "Why did my recording have no sound?",
+      "answer": "Microphone capture is a separate opt-in from the camera. Before recording, tick the microphone option under More options and allow the browser permission; then the local recording carries both picture and sound."
     }
-  ]
+  ],
+  "keepGoing": {
+    "id": "keep-going",
+    "title": "Back to the tool: load the sample and start reading",
+    "body": "The stage is ready when you are. Load the 75-word sample from the worked example above, or paste your own script, keep the 150 wpm YouTube preset, and press Start reading — nothing to install, nothing to sign up for, and no watermark on anything you record."
+  }
 }
