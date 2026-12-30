@@ -18,54 +18,140 @@
   "sections": [
     {
       "id": "start-reading",
-      "title": "Start reading now: paste your script on the YouTube preset",
-      "body": "This YouTube teleprompter opens ready to read. Paste or type your script into the box, leave the pace at the 150 wpm preset (or set your own from 60 to 300), and press Start reading. The stage scrolls your lines through the focus band at exactly that pace, lighting the word you should be saying right now.",
-      "table": {
-        "caption": "The controls while your script is rolling",
-        "head": ["Control", "What it does"],
-        "rows": [
-          ["Space", "Pause the read; press again to resume on the same word"],
-          ["\u2190 / \u2192 arrow keys", "Step the position back or forward a line"],
-          ["Position slider", "Drag to seek to any line, then read from there"],
-          ["Mirror", "Flip the text for a beam-splitter rig (in More options)"]
-        ]
-      },
+      "title": "Your first 20 seconds on camera",
+      "body": "Paste one paragraph into the free online teleprompter. Pick a passage that includes something you actually have to say carefully, such as a name, a date or the title of a video. At 150 words per minute, a 50-word opening takes 20 seconds on the display. Read it to the lens once without trying to keep up. Where you land when the highlight reaches the last word tells you more about your speaking pace than the number you started with.\n\nThe arrow keys jump five seconds, not one visual line. On a phone that jump can cover several wrapped lines. To land on an exact phrase, pause the read and move the Position slider until the right word is highlighted.",
       "items": [
         "Paste a script — the word count and read time appear as you type",
         "150 wpm preset: a natural YouTube delivery pace",
         "Pause, resume and seek with Space and the arrow keys",
-        { "title": "No second screen, no app", "body": "The whole teleprompter runs in the page you already have open — nothing to install, nothing to sign up for, and the Free Online Teleprompter stage is the same one the worked example below loads into, so what you measure there is what you record here." },
-        { "title": "Every control sits on the stage", "body": "Pause with the same button or the Space bar, resume where you stopped, and drag the Position slider back to any line you fluffed." },
-        { "title": "The first screen stays simple", "body": "Mirror mode and the countdown sit behind More options, so what opens is just the script, the pace and the start button." },
+        {
+          "title": "Try the keyboard first",
+          "body": "Focus the stage of the free online teleprompter before using shortcuts. Space pauses and resumes. The right arrow adds five seconds and the left arrow takes five away. When the cursor is in the script box, the keys edit your text instead. On a phone, use the buttons and slider."
+        },
+        {
+          "title": "Give the lens a cue",
+          "body": "Try the free online teleprompter with a brief greeting at the top. Say the name from memory as you look into the lens. Move your eyes back to the next word and see if you can continue without a long pause."
+        },
+        {
+          "title": "Leave room to breathe",
+          "body": "When you read a list of steps, tell the viewer what should be visible after each one. Leave enough time to see that result. A silent pause takes time even though it adds no words to the count."
+        },
         "Your script never leaves this browser — there is no upload step at all"
-      ]
+      ],
+      "table": {
+        "caption": "The controls while your script is rolling",
+        "head": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "Space",
+            "Pause the read; press again to resume on the same word"
+          ],
+          [
+            "← / → arrow keys",
+            "Jump five seconds back or forward while the reading area is focused. This is a time jump, not one visual line, and the arrows do nothing during the countdown."
+          ],
+          [
+            "Position slider",
+            "Drag to any whole second. The highlight follows the word at that time."
+          ],
+          [
+            "Mirror",
+            "Flip the text for a beam-splitter rig (in More options)"
+          ]
+        ]
+      }
     },
     {
       "id": "worked-example",
-      "title": "A 75-word YouTube intro: 150 wpm, measured at 30 seconds",
-      "body": "Edit the example below, load it straight into the teleprompter above, and check the timing the tool itself reports."
+      "title": "A 75-word YouTube intro you can rehearse in 30 seconds",
+      "body": "The opening below promises three changes to a recording setup. Listen for the order of the three ideas as you read. Switch from the example to the free online teleprompter with the Load button. At the original pace of 150 words per minute, move the slider to 0:20. The highlight lands on “you’ll” in the sentence about what the viewer will leave with. Go back five seconds and read aloud to hear how that promise follows the list. Editing the sample changes where the words land. Use the word count and time beside the editable script to check the new length."
+    },
+    {
+      "id": "test-an-opening",
+      "title": "Use one minute to decide what belongs in your introduction",
+      "body": "Try a second version of the sample in the free online teleprompter. Imagine a viewer who has already recorded a whole tutorial and found the voice too quiet. Open with the object they need to check. “Watch the meter when I step back from this microphone. My picture still looks fine, but the level drops. Here’s how I check both before I start a long take.” Read the opening twice. On the second pass, allow enough time to take one step back. The movement is part of the explanation.",
+      "items": [
+        {
+          "title": "Time the part the viewer needs to see",
+          "body": "Let the camera show the meter for a moment. A free online teleprompter can estimate the spoken time from the words on screen. Your demonstration also takes time. Put the script on pause during the movement if the next sentence gives the answer away before the audience sees the change."
+        },
+        {
+          "title": "Change only the first sentence",
+          "body": "Use the same demonstration with a question at the front. “Can you still hear me from here?” Compare the two takes from a listener’s seat. Which opening gives you a reason to look at the meter? Keep that one and test it again without reading the setup notes aloud."
+        },
+        {
+          "title": "Make the example your own",
+          "body": "Replace the microphone with one object you normally use. Choose a small change you can show in a single shot, such as opening a curtain or turning a product label towards the lens. Give the viewer one thing to compare before the next instruction arrives."
+        }
+      ]
     },
     {
       "id": "pacing-edit-points",
-      "title": "Pacing and edit points: write your script so it cuts cleanly",
-      "body": "The pace you set is a script teleprompter for YouTube videos decision, not just a comfort setting. 130 wpm sounds relaxed and thoughtful — good for tutorials and explainers. 150 wpm is the standard lively YouTube delivery, and it is what the preset opens at. 170 wpm and above reads as energetic and urgent, which suits shorts and fast product roundups, but fluffs become more likely and cuts become mandatory. Whatever pace you choose, the readout under the stage turns it into a duration before you record: the word count divided by your wpm, rounded up to the next second.",
-      "items": [],
+      "title": "How to turn a recording limit into a script length",
+      "body": "Suppose you have a minute for a product demo. Reserve eight seconds for the close-up and four for the ending card. That leaves 48 seconds to speak. At 150 words per minute your first draft can hold about 120 words. Paste it into the free online teleprompter and watch the read time. If the display already says a full minute, trim a repeated explanation before increasing the speed. On a real take, leave space to breathe and to move your hands into position. The table gives you estimates for continuous speech.",
       "table": {
         "caption": "Checked against the tool's own readout: read time = words ÷ wpm, rounded up to the second",
-        "head": ["Words in the script", "At 130 wpm", "At 150 wpm", "At 170 wpm"],
+        "head": [
+          "Words in the script",
+          "At 130 wpm",
+          "At 150 wpm",
+          "At 170 wpm"
+        ],
         "rows": [
-          ["75 (a YouTube intro)", "0:35", "0:30", "0:27"],
-          ["300 (a short tutorial)", "2:19", "2:00", "1:47"],
-          ["900 (a 6-minute essay)", "6:56", "6:00", "5:18"],
-          ["1,500 (a deep dive)", "11:33", "10:00", "8:49"]
+          [
+            "75 (a YouTube intro)",
+            "0:35",
+            "0:30",
+            "0:27"
+          ],
+          [
+            "300 (a short tutorial)",
+            "2:19",
+            "2:00",
+            "1:47"
+          ],
+          [
+            "900 (a 6-minute essay)",
+            "6:56",
+            "6:00",
+            "5:18"
+          ],
+          [
+            "1,500 (a deep dive)",
+            "11:33",
+            "10:00",
+            "8:49"
+          ]
         ]
       },
       "after": "Structure the script for the edit, not just for the read. Write one idea per paragraph, and end each paragraph with a sentence that can survive a cut — a summary line rather than a trailing and. Leave a beat of silence at every paragraph boundary: when you cut segments together, those beats are where the splice lands, and a pause in the audio hides it. If a sentence needs a breath mark, put a period there instead; the stage scrolls on punctuation-free, so the punctuation is the only pause you get. And keep numbers written the way you say them: 1996 reads more smoothly than nineteen ninety-six typed as digits, because the stage lights one word at a time."
     },
     {
+      "id": "difficult-lines",
+      "title": "When the read time looks right but the delivery feels rushed",
+      "body": "A year like 1996 occupies one space-separated word on the display. You might actually say “nineteen ninety six.” The highlight moves by the words you entered, so spell out difficult dates the way you want to read them. Punctuation helps you see a break. The clock keeps moving through it. A free online teleprompter is particularly useful here because you can test two versions of one line and listen for the point where the delivery gets easier.",
+      "items": [
+        {
+          "title": "Reading measurements",
+          "body": "For a cooking clip, compare “Add 1½ tsp” with “Add one and a half teaspoons.” The second version gives the amount and the unit separate moments on screen. Read it while lifting the spoon so you know whether the instruction ends before your hands finish the action. Practise the version you can say without hesitating, then put those exact words into the free online teleprompter to get a more useful time estimate."
+        },
+        {
+          "title": "Reading unfamiliar names",
+          "body": "Say the name at conversation speed before you press Start. If you hesitate, give it its own short sentence. Keep a pronunciation cue in your private notes. Putting every cue inside the script adds extra words to the count, and those words receive time in the read."
+        },
+        {
+          "title": "Leaving a deliberate silence",
+          "body": "Try the pause after a question while looking at the camera. Resume when you would naturally expect someone to answer. If the following line comes out in a rush, rewind to the beginning of the question and try the whole exchange at a slightly lower speed."
+        }
+      ]
+    },
+    {
       "id": "camera-mirror-countdown",
-      "title": "Camera framing, mirror mode and the countdown",
-      "body": "The camera stays off until you ask for it. Open More options, choose Record local video, and the browser asks for permission before anything opens; the feed appears beside the script on the stage and is captured locally, so a recording made with this teleprompter for YouTube never leaves the device and the script itself is never drawn into the frame. Frame yourself with headroom for a title bar and keep your eyes near the lens: on a laptop, the camera sits centred above the stage, so reading the focus band already looks close to eye contact. Light your face from the front, ideally from a window or a lamp behind the camera, so the reading text and your face fight for the same brightness instead of against each other; a dim face under a bright stage is the most common first-take mistake, and it costs nothing to fix before you press record.",
+      "title": "Reading beside a lens or behind glass",
+      "body": "Start with the first line close to the camera. Make a short test in the position you will actually use. Watch it once with the sound down. If your eyes travel across the frame, move the reading area closer to the lens or take a small step back while keeping the words legible. Then check the sound. Moving away from a laptop can improve the look of the shot while making the recording harder to hear.\n\nFor a glass rig, open More options on the free online teleprompter and choose Mirrored. Check the reflection from the speaker’s chair with a few words of your actual script. If you are reading straight from the screen, keep Mirror off. A three-second countdown lets you move your hand away before you begin. In a shared studio, take a moment to check that the microphone you enabled is the one nearest you.",
       "items": [
         "Mirror mode flips the stage horizontally for a beam-splitter glass rig",
         "A 0–10 second countdown runs before the first line, and pressing the button again cancels it",
@@ -80,13 +166,64 @@
     },
     {
       "id": "segments-resume",
-      "title": "Recording in segments and finding your resume point",
-      "body": "Few YouTube videos survive as a single take, so plan the recording in segments from the start. Read a paragraph, pause the stage, take a breath, and resume — or stop the local recording between paragraphs and let the paragraph pauses become your edit points, as described in the pacing section above.",
+      "title": "Retake one sentence without starting the whole script again",
+      "body": "Use the time display in the free online teleprompter to mark a few positions during rehearsal. For a two-minute walkthrough, you might introduce the problem at 0:00, show the control at 0:25 and demonstrate the fix at 0:50. Use times from your own read. A change to the script or the pace moves those landmarks. If you stumble during the demonstration, a short pickup that starts with the previous complete sentence usually gives you a cleaner join than a replacement for one word.",
       "items": [
-        { "title": "Pause and resume keep the elapsed position", "body": "You rejoin mid-script exactly where the clock says you are — inside the whole script, not since the last resume." },
-        { "title": "The Position slider is the resume tool", "body": "Drag it back to the start of the segment you want to redo and read again from there." },
-        { "title": "If you lose your place between takes", "body": "The stage keeps the focus band on the word the clock says is current, and Stop resets everything to 0:00 for a fresh full read." },
-        { "title": "Name your takes by segment number", "body": "This script teleprompter for YouTube videos makes that mapping easy: each segment starts on a paragraph break you chose in the pacing section, so the same breaks become both your resume points and your clip boundaries." }
+        {
+          "title": "Mark a clean sentence",
+          "body": "Pause the read and check the position under the stage. Write down the first few words of the last sentence that sounded right. That phrase helps you find the same place if a later edit changes the timing."
+        },
+        {
+          "title": "Find the lead-in",
+          "body": "Drag the slider to a few seconds before the mistake. On a computer, focus the reading area and tap the left arrow once to move back five seconds. Look for the phrase you wrote down. The free online teleprompter shows which word you will read when you resume."
+        },
+        {
+          "title": "Match the cut",
+          "body": "Match the previous shot before you speak. If the last good line ends with a pen on the table, start the pickup with the pen in that position. Take a breath, deliver the complete thought and leave a little quiet at the end for the cut."
+        },
+        {
+          "title": "Save both takes",
+          "body": "Stop the recording separately and play the result. Download the take before recording another one or leaving the page. Give the file a useful name such as “lamp angle, second take.” Keep the earlier take until you have heard both transitions. The reading position and the recording are different things."
+        }
+      ]
+    },
+    {
+      "id": "return-to-the-sentence",
+      "title": "Read the wrong line: get back to the sentence you meant",
+      "body": "The sentence you meant is still in the script. Press Space to pause while the stage is reading and the countdown is not running. The clock stays on the current second, and the highlighted word stays the word that second maps to. Do not press Stop for this. Stop sets the clock to 0:00 and the next start begins at the first word. That is a new full read, not a return to one sentence.\n\nThe highlight follows the clock, not the painted row. The script is split on spaces into words. The read time is the word count divided by the words-per-minute setting, rounded up to the next second. The highlighted word is the word at that fraction of the script. The left arrow seeks five seconds earlier and the right arrow seeks five seconds later. At the 150 preset, five seconds is about twelve words, so one press can land inside the previous sentence or only partway back. If the sentence starts further back, press the left arrow again, then finish with the slider.\n\nSpeed changes which word a timestamp lights, so it is not itself a way back. The control runs from 60 to 300 words a minute and opens at 150. A slower setting makes one left-arrow press cover fewer words. A faster setting makes the same five seconds cover more words. Changing the speed does not rewrite the script and does not move the clock by itself, but the read time changes, and the same second can highlight a different word. If you change speed while hunting for a sentence, seek again until the highlight is the first word you wanted, then resume. Put the pace back to the speed you were actually speaking before you continue, or the next lines will not match the take you are repairing.\n\nTurning the phone, or widening the window, only reflows the wrap. Each word is its own piece of the stage, and the pieces wrap to the width you give them. The stage recenters the highlighted word when the width changes. The row your eye was on can become a different row, which is how a turn from portrait to landscape makes you read the wrong line. The clock did not change. Pause, look at the highlighted word, and drag the slider until that word is the start of the sentence. Do not try to scroll the painted rows back into the old shape. The old line breaks return only when the window is the same width again, and the sentence is the words, not the row.\n\nMirror does not reorder the words and does not move the highlight. More options sets Mirror to a horizontal flip for a beam-splitter rig, or to off. Space, the arrows, the slider and the clock behave the same while the stage is flipped. If the flip makes you lose the sentence, pause and seek until the highlighted word is the first word of that sentence. Turn the flip off only when you are reading the screen directly rather than through glass. The flip is a display, not a second copy of the script.\n\nA worked return uses two sentences you can tell apart. Let the highlight pass the sentence you meant to say, press Space, then press the left arrow once and read the highlighted word. If it is not the first word of that sentence, drag the slider earlier by a few seconds and check again. Press Space only when the highlight is that word. If you pressed Stop instead, the clock is 0:00 and you are at the opening, so seek forward to the sentence rather than reading the whole script to reach it."
+    },
+    {
+      "id": "two-speakers",
+      "title": "One script for a two-person introduction",
+      "body": "With two presenters and one screen, load both parts into the free online teleprompter for rehearsal. Write a short question that ends with a clear handoff. “What changed when you moved the lamp?” gives the second presenter a specific moment to come in. Start the answer with the result. “The shadow under my eyes disappeared.” Test the exchange at a pace both speakers can follow.",
+      "items": [
+        {
+          "title": "If one person speaks faster",
+          "body": "Pause at the handoff instead of trying to match two very different reading speeds. For separately recorded answers, paste each part on its own and set a pace for that speaker."
+        },
+        {
+          "title": "If you both miss the cue",
+          "body": "Practise listening for the final word of the question. Pointing to a line or calling out a name between sentences can show up in the recording."
+        }
+      ]
+    },
+    {
+      "id": "check-the-file",
+      "title": "A ten-second recording check before a long session",
+      "body": "Before filming a full tutorial with the free online teleprompter, record one sentence with a clear action. Say “The book is open” as you open it, then close it at the end of the line. Stop recording and play the preview. Check that you see the action, hear the sentence and can identify where the two meet. Download the file and open the saved copy in the editor you plan to use. This short check catches a missing microphone or an unsupported file type before you spend time recording the full script.",
+      "items": [
+        {
+          "title": "No picture",
+          "body": "Check whether the small camera preview is moving. If the browser denied camera access, review the permission for this site, then turn Face cam off and back on. You can keep rehearsing from the script while a separate camera records the scene."
+        },
+        {
+          "title": "No voice",
+          "body": "Look under More options for the microphone setting. Turn it on before the next recording and check that the browser can use the intended input. Make a fresh test. Enabling a microphone after a silent take cannot put the original voice into that file."
+        },
+        {
+          "title": "The file will not open in an editor",
+          "body": "In Chrome a camera take can download as WebM. Try playing the saved file in the browser first. If it plays there, check which formats your editor accepts. Keep the original file while you prepare a compatible copy. Save the original from the free online teleprompter before you try a conversion, and listen to the last few words in both files."
+        }
       ]
     }
   ],
@@ -97,15 +234,15 @@
     },
     {
       "question": "Does my script or my recording get uploaded anywhere?",
-      "answer": "No. Your script, your settings and any camera recording stay in this browser on this device. The site records only an anonymous summary that a job ran — never the text, never the video."
+      "answer": "The free online teleprompter reads your script and records locally in your browser. Keep a separate copy of your script and download the recording before closing the page. On a shared computer, check for saved text in the editor before you leave."
     },
     {
       "question": "How long should a YouTube intro be?",
-      "answer": "Most intros work between 20 and 40 seconds. That is roughly 50 to 100 words at the 150 wpm preset — the worked example above shows a 75-word intro measuring exactly 30 seconds on the tool's own readout."
+      "answer": "For an opening of 20 to 40 seconds at 150 words per minute, try 50 to 100 words. The editable sample in the free online teleprompter starts at 75 words. Cut the greeting once and listen to the difference before choosing a length."
     },
     {
       "question": "What pace should I set for a tutorial versus a short?",
-      "answer": "Tutorials read well at 130 to 150 wpm; shorts and fast listicles sit at 160 to 180 wpm. Set the number and watch the read time change before you commit to a take."
+      "answer": "Try the same paragraph at two speeds. For a tutorial, start at 130 words per minute and allow a pause for each action. For a short announcement, try 170. The free online teleprompter gives you estimated times for both. Choose the take where names and numbers are clear."
     },
     {
       "question": "Can I read through teleprompter glass with my DSLR?",
@@ -114,11 +251,16 @@
     {
       "question": "Why did my recording have no sound?",
       "answer": "Microphone capture is a separate opt-in from the camera. Before recording, tick the microphone option under More options and allow the browser permission; then the local recording carries both picture and sound."
+    },
+    {
+      "question": "I read the wrong line. How do I get back to that sentence?",
+      "answer": "Press Space to pause. Do not press Stop, because Stop returns to 0:00. Press the left arrow to move five seconds back, or drag the slider until the highlighted word is the first word of that sentence, then press Space. A turn from portrait to landscape only reflows the lines. Mirror only flips the display. The sentence is the highlighted word, not the painted row."
     }
   ],
   "keepGoing": {
     "id": "keep-going",
     "title": "Back to the tool: load the sample and start reading",
     "body": "The stage is ready when you are. Load the 75-word sample from the worked example above, or paste your own script, keep the 150 wpm YouTube preset, and press Start reading — nothing to install, nothing to sign up for, and no watermark on anything you record."
-  }
+  },
+  "heroText": "Paste a script or try the 30-second sample. Follow the highlighted word at your pace, pause for a retake, or turn on the camera and microphone to record in this browser."
 }
