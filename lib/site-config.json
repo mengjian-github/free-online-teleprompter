@@ -209,6 +209,17 @@
       "copyContractRef": "copy:044fbea24f4f0dc36e214a4fa03202014ba3e4a4c307c7723b007080f2bebb18",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Free Online Teleprompter",
+      "description": "Learn how Free Online Teleprompter works in your browser, keeps scripts on your device and supports WPM, mirror and full-screen reading without sign-up.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-30",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -219,6 +230,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -887,6 +902,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         },
         {
           "label": "Contact",

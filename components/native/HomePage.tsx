@@ -122,6 +122,10 @@ export default function HomePage({ content, config }: { content: unknown; config
           <Section id="faq" title="Questions about the teleprompter">
             <PaceFigure />
             <Faq items={copy.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+            <p>
+              For how the reading stage works and what stays on your device, see{" "}
+              <a href="/about/">About Free Online Teleprompter</a>.
+            </p>
           </Section>
         ) : null}
         {closing ? (

@@ -66,9 +66,11 @@ function itemText(item: DocItem): { head?: string; body: string } {
 export default function DocPage({
   copy,
   language = "en",
+  related,
 }: {
   copy: DocCopy;
   language?: string;
+  related?: { label: string; href: string }[];
 }) {
   const t = uiStringsFor(language) as UiStrings;
   const sections = copy.sections ?? [];
@@ -88,7 +90,17 @@ export default function DocPage({
         <section className="ss-hero">
           <div className="pg-doc">
             <h1 className="pg-doc__title">{copy.h1}</h1>
-            {copy.heroText ? <p className="ss-lead">{copy.heroText}</p> : null}
+            {copy.heroText
+              ? copy.heroText
+                  .split(/\n{2,}/)
+                  .map((chunk) => chunk.trim())
+                  .filter(Boolean)
+                  .map((chunk, i) => (
+                    <p key={i} className="ss-lead">
+                      {withLinks(chunk)}
+                    </p>
+                  ))
+              : null}
           </div>
         </section>
 
@@ -144,6 +156,16 @@ export default function DocPage({
                   className={cta.primary ? "ss-primary" : "ss-secondary"}
                 >
                   {cta.label}
+                </a>
+              ))}
+            </nav>
+          ) : null}
+
+          {related?.length ? (
+            <nav className="pg-actions" aria-label="Related pages">
+              {related.map((link) => (
+                <a key={link.href} href={link.href} className="ss-secondary">
+                  {link.label}
                 </a>
               ))}
             </nav>
