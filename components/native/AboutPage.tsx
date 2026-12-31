@@ -5,6 +5,7 @@ const about = copy as unknown as DocCopy;
 
 const related = [
   { label: "Open the teleprompter", href: "/" },
+  { label: "Autocue online", href: "/autocue-online/" },
   { label: "Pricing", href: "/pricing/" },
   { label: "Privacy policy", href: "/privacy/" },
   { label: "Contact & support", href: "/contact/" },

@@ -220,12 +220,27 @@
       "navLabel": "About",
       "lastModified": "2026-12-30",
       "canonical": "/about/"
+    },
+    {
+      "path": "/autocue-online/",
+      "contentKey": "autocue-online",
+      "role": "tool_adjacent",
+      "title": "Autocue Online: Free Browser Teleprompter With Mirror Mode",
+      "description": "Use a free autocue online in your browser: paste your script, set the words per minute, turn on mirror mode for a glass rig, and record with your webcam.",
+      "index": true,
+      "navLabel": "Autocue Online",
+      "lastModified": "2026-12-31",
+      "canonical": "/autocue-online/"
     }
   ],
   "nav": [
     {
       "label": "Teleprompter",
       "href": "/"
+    },
+    {
+      "label": "Autocue Online",
+      "href": "/autocue-online/"
     },
     {
       "label": "Pricing",
@@ -898,6 +913,10 @@
         {
           "label": "Teleprompter",
           "href": "/"
+        },
+        {
+          "label": "Autocue Online",
+          "href": "/autocue-online/"
         },
         {
           "label": "Pricing",

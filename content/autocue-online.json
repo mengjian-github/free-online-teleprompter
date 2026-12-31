@@ -1,0 +1,148 @@
+{
+  "title": "Autocue Online: Free Browser Teleprompter With Mirror Mode",
+  "description": "Use a free autocue online in your browser: paste your script, set the words per minute, turn on mirror mode for a glass rig, and record with your webcam.",
+  "h1": "Autocue Online: Read Your Script From the Browser",
+  "heroText": "Read your script to the lens without memorising it. This autocue online gives you an editable script, a scrolling reading stage and mirror mode for a glass rig, with optional local recording when you are ready for a take.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-autocue-means",
+      "title": "What autocue means in broadcasting",
+      "body": "Autocue is the broadcast name for a teleprompter: a screen that auto-scrolls your script so you can speak to a lens or a room without memorising lines. In a studio, the prompt sits close to the camera so the presenter can keep eye contact while the words move. The autocue online on this page uses the same idea: your script is the input, the scrolling screen is the result, and your memory is no longer the limiting factor. If you have only seen prompters on television, the browser version is the same idea with a simpler setup: the screen is whatever device is in front of you, and the script is whatever you paste into the editor.",
+      "items": [
+        {
+          "title": "The screen, not your memory",
+          "body": "A prompter replaces the need to hold every sentence in your head. The script is visible beside or under the lens, and it scrolls while you read, so you can look toward the camera and keep speaking. That matters most when a take is long, when the wording is exact, or when you are recording alone and have no one to cue you. The prompt does not do the reading for you; it only keeps the words where your eyes can reach them while you speak."
+        },
+        {
+          "title": "Who uses an autocue",
+          "body": "Broadcasters use the term autocue, while creators, speakers and teachers use the same kind of prompter for videos, lectures and presentations. The job is the same in each case: keep the script in view and let it move at the pace you speak. A browser autocue online makes that setup available without a studio or extra hardware."
+        }
+      ]
+    },
+    {
+      "id": "free-autocue-home",
+      "title": "Use the free autocue on the home page",
+      "body": "The free autocue lives on the [home page](/): open it, paste or type your script, pick a reading speed and press Start reading. That is the whole first run. The page is the working tool, not a sign-up form, and the autocue online here shares the same reading stage and local recording for when you want to check a cue before a take. If you are new to prompting, start with a short section of your script rather than the whole file; you will hear quickly whether the pace and the line length suit your voice. Read the first line aloud before you look at the screen; if it feels awkward, rewrite it for speech rather than for print.",
+      "items": [
+        {
+          "title": "Bring your script in",
+          "body": "You can replace the sample script with your own text, paste from a notes app or type directly into the editor. If you already keep the script as a TXT file, import it rather than retyping. Keep the opening line short and put your own pauses on separate lines if you want a visual break. The editor is editable, so you can fix a word, add a sentence or cut a paragraph before you start reading."
+        },
+        {
+          "title": "Try a short editable example",
+          "body": "Input: replace the sample script with this paragraph: “Welcome back. Today I want to show you three ways to frame a shot. First, the wide view. Then, a closer view. Finally, the detail that ties the story together.” Settings: leave the opening pace as it is and press Start reading. Output: the stage scrolls the paragraph while the line you are reading stays in view, and the last line ends the run cleanly. Check: make sure the opening line is readable at your monitor distance before you record. Limitation: a very long unbroken paragraph can be hard to scan, so split it into shorter sentences. Troubleshooting: if the script does not start scrolling, press Start reading once more; the stage only moves after that control is used."
+        },
+        {
+          "title": "What the first run should show",
+          "body": "The first run is a check of the script and the pace, not a performance. Read aloud at the speed you set and notice whether you run out of breath, whether a line wraps awkwardly, or whether you want a longer pause. Fix the script in the editor, then run it again. When the read feels even, the autocue online stage is ready for a real take, with recording or mirror mode added only if you need them."
+        }
+      ]
+    },
+    {
+      "id": "mirror-mode",
+      "title": "Mirror mode for a camera autocue rig",
+      "body": "For a camera autocue setup, turn on mirror mode in the autocue online. Mirror mode flips the text so it reads correctly in glass or a beam-splitter rig, where the presenter looks through the glass at the lens. A direct-read screen shows the script the normal way; a rig reflects it, so it needs the flipped version. If you are reading straight from the monitor with no glass in front of you, leave mirror mode off so the letters run in the usual direction. Mirror mode is a direction change, not a font or a colour change, so it does not alter the words themselves.",
+      "items": [
+        {
+          "title": "What mirror mode changes",
+          "body": "Mirror mode reverses the text left to right on the screen, so the reflection in the glass shows it in the normal direction. Nothing about the script or the scrolling changes; only the way the letters are drawn changes. On the autocue online stage, you can set the mirror before a take and keep the same script in the editor. If the glass is removed, switch back to the normal direction."
+        },
+        {
+          "title": "Check the rig before a take",
+          "body": "Look through the glass from the presenter's position and confirm that the first line reads normally. If the words appear backwards, toggle mirror mode. Do this before you record so the take does not need to be repeated for a reading-direction mistake. If you are using a beam-splitter, check the glass from the same height and angle you will use on camera. A quick check through the glass saves a full retake."
+        },
+        {
+          "title": "When to leave mirror mode off",
+          "body": "For a direct reading from a monitor, a laptop or a tablet, mirror mode is the wrong view. Keep the text in its normal direction and use the display settings to make it readable at the distance between you and the screen. The view you choose should match the way you will actually read on the day."
+        }
+      ]
+    },
+    {
+      "id": "speed-and-controls",
+      "title": "Speed, countdown and keyboard control",
+      "body": "The autocue online reading stage has a small set of controls that matter while you are on camera. Set the pace, use the countdown and keep your hands on the keyboard so you do not have to look away from the lens. The aim is to make the scroll predictable, so your voice can stay even and your eyes can stay on the camera. Use the smallest set of controls you need and leave the rest alone until a take shows you a problem.",
+      "items": [
+        {
+          "title": "Speed in words per minute",
+          "body": "The speed control is measured in words per minute, and the tool starts at 150 wpm. Adjust it to match your speaking pace before you record. If you speak faster, raise the number; if you need more time, lower it. A comfortable autocue online pace is the one you can read aloud without rushing, so test a short section and change the speed until the line moves with you. The number is a guide, not a rule; your own read is the final test."
+        },
+        {
+          "title": "Countdown before the first line",
+          "body": "A countdown runs before the first line, so you can look up at the lens and be ready before the script starts moving. Use that beat to take a breath and settle your shoulders; the first word should not arrive while you are still finding the camera. The countdown is a cue to look up, not a cue to start speaking before the first word appears."
+        },
+        {
+          "title": "Space to pause and resume",
+          "body": "Press Space to pause and resume scrolling on the exact word. You can stop for a breath, a question or a retake and carry on from the same place. Because the pause holds the current word, you do not need to find your place again after a short interruption. On a long take, a short pause is often better than speeding up the scroll."
+        },
+        {
+          "title": "Arrow keys jump five seconds",
+          "body": "While the reading area is focused, the arrow keys jump five seconds back or forward. Use them to repeat a sentence or skip ahead without dragging the scroll bar. Keep the reading area focused when you use them; if a key does not respond, click the reading stage first. A jump is useful when you fluff a line and want to take it again without starting the whole script."
+        }
+      ]
+    },
+    {
+      "id": "display-settings",
+      "title": "Keep the cue legible at monitor distance",
+      "body": "At monitor distance, a cue is useful only if you can read it without leaning in. The autocue online reading stage has display settings for exactly that job, so tune the view before a take. These settings do not change the script; they change how much of it you see and how easy the next line is to find. Change one setting at a time so you can see what helps.",
+      "items": [
+        {
+          "title": "Full-screen reading",
+          "body": "Full-screen reading gives the script the whole display and hides the browser controls while you read. Use it for the take itself, when you do not want to see tabs or bookmarks at the edge of your view. Come out of full-screen when you need to edit the script or change the pace. If you need to adjust the script, exit full-screen, edit and return."
+        },
+        {
+          "title": "Font size",
+          "body": "On the autocue online stage, adjustable font size lets you match the text to the distance between you and the screen. Larger text is easier to read from across a desk or a room, but it shows fewer lines at once. Size the letters so you can read them without squinting and still see enough of the next sentence to keep your voice smooth. If you wear glasses for screen work, use them for the cue as well."
+        },
+        {
+          "title": "Line spacing and column width",
+          "body": "Line spacing and column width control how dense the script looks. More space and a narrower column keep the next line easy to find, which matters when your eyes are moving back to the screen after a glance at the camera. If the text looks like a wall, narrow the column or open the spacing before you change the speed. A comfortable column is one your eyes can cross in a single movement."
+        },
+        {
+          "title": "Tune for the screen you have",
+          "body": "A laptop at arm's length and a monitor across a desk need different sizes. Start with the font and column, then adjust spacing until the next line is easy to find. The reading stage does not need a perfect setting; it needs one you can read without breaking your delivery."
+        }
+      ]
+    },
+    {
+      "id": "local-recording",
+      "title": "Optional local recording with webcam and microphone",
+      "body": "Recording is optional. When you choose it, the autocue online page records from your webcam and microphone, and the take stays on your device for playback and download. You can read without recording at all, and you can record only after the script and pace feel right. If you are not ready to record, leave the camera off and keep reading; the page works the same way.",
+      "items": [
+        {
+          "title": "Permission is requested only when you record",
+          "body": "The page does not ask for the camera on load; the browser permission prompt appears when you start a recording. The autocue online tool only needs the camera and microphone for this step, so decline the prompt if you only want to read. If permission was denied earlier, allow it in the browser's site settings and start the recording again. You can close the prompt and continue reading without recording."
+        },
+        {
+          "title": "The script is not in the recording",
+          "body": "The prompt text is part of your reading stage, not part of the recorded frame. The script itself is never recorded. That means the take can be published without showing the cue, and the viewer sees your face and hears your microphone rather than the scrolling text. The viewer sees the performance, not the prompt."
+        },
+        {
+          "title": "Playback and download",
+          "body": "When you stop, the take is available on your device to play back and download. Watch it once before you move on, so you can catch a fluffed line while the script is still open. Keep the script open until you are happy with the take."
+        }
+      ]
+    },
+    {
+      "id": "privacy-and-start",
+      "title": "Check the privacy claim and start reading",
+      "body": "The privacy line is plain: the script and recording never leave this browser. There is no account, no upload and no watermark on the free core. An autocue online that keeps your work on your device is easy to check, and the same claim is set out on the [About page](/about/) and in the [Privacy Policy](/privacy/), alongside the link to the free autocue on the [home page](/). Read those pages if you need to confirm the no-upload claim before you put a client script or an unreleased talk into the editor. When your script is ready, use Start reading on this page to begin.",
+      "items": [
+        {
+          "title": "Read the claim beside the tool",
+          "body": "The About page explains what Free Online Teleprompter is and who it serves, while the Privacy Policy sets out the browser-local handling in detail. Both links sit beside the home-page tool so you can compare the wording with the privacy line above before you start. If you need a record for a client, read those pages first and keep your own copy of the script on your device."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the browser autocue on a phone or tablet?",
+      "answer": "Yes. Free Online Teleprompter's reading stage is built to work down to a 320px-wide screen, so a phone can show the cue and a tablet can use the same display settings."
+    },
+    {
+      "question": "Is mirror mode or local recording part of the paid plan?",
+      "answer": "No. Mirror mode and local recording are in the free core of Free Online Teleprompter. Pro adds reusable cue sheets and presentation presets stored on this device; it does not turn the reading stage into a cloud service."
+    }
+  ]
+}
