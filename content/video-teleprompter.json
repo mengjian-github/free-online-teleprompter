@@ -1,0 +1,112 @@
+{
+  "title": "Video Teleprompter: Read Your Script While Recording",
+  "description": "A free online video teleprompter: paste your script, read it at your own pace while recording in the browser, and keep every take on your device. No sign-up.",
+  "h1": "Video Teleprompter: Read Your Script While You Record",
+  "heroText": "A video teleprompter keeps your script moving while the camera rolls, so you can look at the lens instead of remembering your lines. Paste a script, set your reading pace, and record the take right in this browser — the video stays on your device.",
+  "ctas": [
+    {
+      "label": "Open the video teleprompter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-records-with-one",
+      "title": "Who records videos that need a teleprompter",
+      "body": "Anyone who has ever filmed a talking-head video knows the problem: the script is written, the camera is ready, and the take falls apart because the next sentence will not come to mind. A video teleprompter solves that for a whole range of recording work.",
+      "items": [
+        {
+          "title": "YouTube videos and talking-head channels",
+          "body": "Tutorial and commentary channels script their videos word for word. Reading from a scrolling prompt keeps the delivery tight, keeps the video the length you planned, and removes the filler that creeps in when you improvise. The read-time estimate also tells you before you press record whether the script runs longer than the slot you planned for it."
+        },
+        {
+          "title": "TikTok and short-form creators",
+          "body": "A 45-second short leaves no room for a stumble. Creators write a tight script, read it at a brisk pace, and re-take only the line they missed. Because the prompt scrolls at the speed you set, you can time a short so the last sentence lands exactly when the clip should end."
+        },
+        {
+          "title": "Course lessons and explainers",
+          "body": "An online course lives or dies on clarity. Lesson scripts often include exact terms, numbers and step orders that cannot be paraphrased on the fly. Reading them from a prompt means the tenth lesson sounds as precise as the first, and a re-recorded section matches the wording of the original take."
+        },
+        {
+          "title": "Product demos and launch videos",
+          "body": "Demos walk through features in a fixed order, and the narration has to match what is happening on screen. Reading the narration from a prompt while recording keeps your hands free to operate the product and your eyes near the lens, so the demo sounds guided rather than read."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a browser teleprompter works for video recording",
+      "body": "This video teleprompter runs entirely in the browser, with no account and no install. Open the [teleprompter on the home page](/), paste or import your script, and the tool counts the words and estimates the read time from your chosen speed. When you press start, the script scrolls through a highlighted reading line at that pace; you read each word as it arrives, and the take sounds like a person speaking, not a person reciting.\n\nRecording is optional and separate from reading. If you want the video too, enable the camera and microphone, and the browser asks for permission only at that moment. The reading stage and the video frame are kept apart, so the scrolling script never appears in the recording — the viewer sees you, not the words. When you stop, the take is ready to play back and download from your own device, and nothing was uploaded anywhere in the process."
+    },
+    {
+      "id": "sample-script",
+      "title": "A loadable sample script",
+      "body": "You do not need your own script to try it. The home page tool includes a 75-word sample you can load with one click: it is a short video introduction written to be spoken, with three clear ideas in order. Load it, keep the default pace, and read it once end to end. You will feel within a few seconds whether the scroll is ahead of your voice or behind it, and that single calibration tells you what speed to set for your real script.\n\nWhen you are ready to bring your own words in, paste them into the editor or import a TXT file. Watch the word count and read time update as you edit — trimming a script is much cheaper than trimming a video, and the estimate shows you the cut before you record it."
+    },
+    {
+      "id": "wpm-presets",
+      "title": "Reading-time presets at common speaking paces",
+      "body": "The speed control is measured in words per minute, and the presets map to the paces real videos are delivered at. The tool's read time is your word count divided by the speed, so you can plan a video's length before recording it.",
+      "items": [
+        {
+          "title": "130 wpm — relaxed teaching pace",
+          "body": "Best for course lessons, explainers and any video where the viewer takes notes. A 300-word lesson section reads in about 2 minutes 19 seconds at this pace, leaving room for pauses and on-screen demonstrations."
+        },
+        {
+          "title": "150 wpm — natural YouTube delivery",
+          "body": "The default preset and the pace most conversational videos actually land at. A 75-word intro reads in about 30 seconds; a 900-word essay reads in about 6 minutes. If you are unsure where to start, start here and adjust after a rehearsal read."
+        },
+        {
+          "title": "170 wpm — energetic shorts and promos",
+          "body": "For short-form video, announcements and promos where momentum matters. A 75-word script reads in about 27 seconds. Rehearse once at this speed before recording — a fast preset only works if the wording is short and punchy."
+        }
+      ]
+    },
+    {
+      "id": "recording-tips",
+      "title": "Recording and re-take tips",
+      "body": "A teleprompter removes the memory problem, but a good take still needs a small routine around it. These habits cost seconds and save re-records.",
+      "items": [
+        {
+          "title": "Rehearse before the first take",
+          "body": "Read the script once at your set pace without recording. Notice the sentences where you stumble and fix the wording in the editor — a sentence written for print rarely survives being spoken. Fixing two words before a take beats re-recording a whole section after it."
+        },
+        {
+          "title": "Place the window near the lens",
+          "body": "Eyes drift toward the words, so the words should sit as close to the camera as possible. On a laptop, move the reading stage up toward the built-in camera; larger font and a narrower column mean less eye travel per line, which shows up on camera as steadier eye contact."
+        },
+        {
+          "title": "Pause on the word, not the paragraph",
+          "body": "Space pauses and resumes the scroll on the exact word, so a breath, a sip of water or a train outside does not cost you your place. The arrow keys jump five seconds back or forward for a line you want to repeat before the camera moves on."
+        },
+        {
+          "title": "Re-take from the sentence, not the start",
+          "body": "When a line goes wrong, do not restart the whole script. Pause, use the position slider to return to the last sentence that sounded right, and take the pickup from there. Two clean halves join better than one long take with a fluffed middle, and the read-time landmarks make the join easy to find in the edit."
+        },
+        {
+          "title": "Download the take before re-recording",
+          "body": "Recordings live in the page until you download them, and starting a new recording can replace the previous one in memory. Save each keepable take with a name you will recognize later, and keep the script open until the take you need is on disk."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this video teleprompter free?",
+      "answer": "Yes. Reading your script at any pace, the read-time estimates, and local recording with your webcam and microphone are all free, with no sign-up and no watermark on anything you record."
+    },
+    {
+      "question": "Is there an online video teleprompter with mirror mode?",
+      "answer": "Yes — this one. Open the options on the reading stage and switch mirror on to flip the script horizontally, which is what a beam-splitter glass rig in front of your camera needs. If you read directly from your screen, leave mirror off so the text runs the normal way."
+    },
+    {
+      "question": "Can I read my script while recording?",
+      "answer": "That is exactly what the page does. The script scrolls in a separate reading stage while your browser records the camera and microphone, so the prompt text never appears in the video. The take plays back and downloads locally when you stop."
+    },
+    {
+      "question": "Does my script or video get uploaded?",
+      "answer": "No. The script is read and the video is recorded entirely in your browser, and nothing is sent to a server. Download the take before you close the page, because nothing is stored for you on our side."
+    }
+  ]
+}
